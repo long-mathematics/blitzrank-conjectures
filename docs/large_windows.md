@@ -1,6 +1,8 @@
 # A transitive lower bound for large query capacities
 
-Write $p=\lfloor n/k\rfloor$. When $k\ge 1000(p+1)^2$, the specified breadth-first scheduler has transitive worst-case complexity
+Write $p=\lfloor n/k\rfloor$. **The final result holds for all $p\le k$ and all targets $m$.** For the square case $n=k^2$, combine the [serial construction](#serial-use-of-the-construction) below with the [uniform upper bound](uniform_bounds.md) to obtain $\Theta(k+(m/k)\ln k)$. In particular, full sorting costs $\Theta(k\ln k)$ in the worst case.
+
+We first prove the building block. When $k\ge 1000(p+1)^2$, the specified breadth-first scheduler has transitive worst-case complexity
 
 $$
 \Omega\left(\frac nk+\frac mk\ln(2n/k)\right).

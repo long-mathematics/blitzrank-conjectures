@@ -231,7 +231,7 @@ Indeed, dropping the first $k$ terms is the worst possible omission because the 
 
 \section{Scope and verification}
 
-The secondary scheduling key is used during setup. For the subsequent calls, the depth priority \eqref{eq:depth} and ancestor closure suffice. The construction applies to the full induced-tournament oracle and to truthful ranking queries on total orders. It gives a lower bound for this scheduler. It leaves open the sharp worst-case order even along $n=m=k^2$.
+The secondary scheduling key is used during setup. For the subsequent calls, the depth priority \eqref{eq:depth} and ancestor closure suffice. The construction applies to the full induced-tournament oracle and to truthful ranking queries on total orders. Corollary~\ref{cor:negative} alone rules out one absolute constant for this scheduler. The companion proofs in \href{https://github.com/long-mathematics/blitzrank-conjectures/blob/main/docs/large_windows.md}{\texttt{large\_windows.md}} and \href{https://github.com/long-mathematics/blitzrank-conjectures/blob/main/docs/uniform_bounds.md}{\texttt{uniform\_bounds.md}} give the sharper order $\Theta(k\ln k)$ at $n=m=k^2$. The disproof here is independent of those arguments.
 
 The accompanying program \texttt{code/verify\_density.py} constructs the responses, freezes them into permutations, and checks the local inequalities and their global sums. The finite replays are independent of the asymptotic argument.
 

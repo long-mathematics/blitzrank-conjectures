@@ -8,7 +8,7 @@ $$
 \max_{G^*} Q(k^2,k,k^2;G^*)=\Theta(k\ln k).
 $$
 
-The [uniform upper bound](uniform_bounds.md) supplies the upper half. This note gives the lower half, first when the capacity divides into equal groups and then for every sufficiently large capacity. The construction uses cycles. The transitive square problem remains open.
+The [uniform upper bound](uniform_bounds.md) supplies the upper half. This note gives the lower half, first when the capacity divides into equal groups and then for every sufficiently large capacity. This construction uses cycles. The separate [large-window construction](large_windows.md) achieves the same order using only total orders, and covers all targets when $\lfloor n/k\rfloor\le k$.
 
 The main idea is to keep about $\log_2 k$ trees visible. Every query takes the same number of vertices from each tree and certifies just one of the resulting paths. Linking the other paths recreates the same configuration. The preparation below builds this forest under the actual scheduler, starting from isolated vertices.
 

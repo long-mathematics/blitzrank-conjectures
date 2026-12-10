@@ -47,6 +47,8 @@ Consequently, the manuscript's all-tournament query bounds should not be transfe
 
 ## Quantifiers in the conjecture
 
+The [result and proof guide](conjecture_63.md) gives the version history, the quantitative separation and the dependence of the constant on query capacity.
+
 Write
 
 $$

@@ -97,9 +97,9 @@ The top-one count is always $\lceil(n-1)/(k-1)\rceil$. Thus the all-tournament e
 
 * The [square construction](square_lower.md) gives $\Theta(k\ln k)$ for $n=m=k^2$ on arbitrary tournaments. In particular
   $\max\{Q(n,k,m): n/k\le R\}=\Theta(R\ln(2R))$ for $R\ge 2$, with the maximum also taken over all inputs. The upper estimate follows from Theorem 1 and the lower estimate uses $k=\lfloor R\rfloor$. Thus the logarithm is necessary in any uniform bound expressed only in terms of $n/k$.
-* The [large-$n$ lower bound](large_n_lower.md) gives $\Theta((n+mL)/k)$ for both classes, simultaneously for all targets, when $\ln n\ge Ck\ln^2(100k(1+\ln n))$ for a sufficiently large absolute constant $C$.
+* The [smooth potential](smooth_energy.md) gives $\Theta((n+mL)/k)$ for both classes, simultaneously for all targets, when $\ln n\ge Ck\ln(2k)$ for a sufficiently large absolute constant $C$. The [squared-log potential](large_n_lower.md) gives a separate proof under a stronger size condition.
 
-The [three-parameter proof](transitive_characterization.md) supplies the transitive lower bound for all triples. A gap remains for some partial targets on arbitrary tournaments.
+The [large-window proof](large_windows.md) achieves the square lower bound on total orders and covers every target when $\lfloor n/k\rfloor\le k$. Combined with Theorem 1 this determines the [least fixed-capacity constant](conjecture_63.md#how-large-must-the-fixed-capacity-constant-be) on total orders up to absolute factors. The [three-parameter research proof](transitive_characterization.md) treats the remaining transitive triples. A gap remains for some partial targets on arbitrary tournaments.
 
 ## Theorem 2. An exact, finite worst-case recurrence
 

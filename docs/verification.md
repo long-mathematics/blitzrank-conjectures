@@ -120,7 +120,7 @@ make paper
 Both manuscripts are checked into the paper directory as PDFs with their editable LaTeX sources.
 
 
-## Exact finite values and the square rotation
+## Exact finite values and rotation tests
 
 ```bash
 python3 code/exact_forest.py --check
@@ -137,7 +137,7 @@ The [square lower bound](square_lower.md) has a repeated operation that advances
 
 ## Audit of the three-parameter result
 
-The [proof map](transitive_characterization.md) separates three lower-bound arguments. The old square construction with contractions and the older logarithm-squared error estimate are independent companion results. The transitive proof uses the large-window argument, the smooth potential and the intermediate-range construction. The lower-bound witnesses are fixed total orders, potentially different for different stopping targets.
+The [short disproof](conjecture_63.md#the-disproof-in-one-calculation) uses only the path construction in the [counterexample manuscript](../paper/uniform_counterexample.pdf). The [proof map](transitive_characterization.md) separates three lower-bound arguments for the sharper result. The old square construction with contractions and the older logarithm-squared error estimate are independent companion results. The transitive proof uses the large-window argument, the smooth potential and the intermediate-range construction. The lower-bound witnesses are fixed total orders, potentially different for different stopping targets.
 
 * **Upper bounds.** The checks on the proof concern the ancestor-ideal invariant, accounting for the last call, the potential loss under contractions, disjoint subtrees at a fixed depth, and the transitive exclusion of vertices with many unmarked ancestors. No change to the asymptotic upper estimates was required.
 * **Exact recurrence.** The previous transition excluded every merger of two old components. A previously established path and an untested edge between the current representatives can create such a merger. The [ten-vertex witness](uniform_bounds.md) is replayed in the exact solver's check, alongside the 140 independently enumerated coordinates through six vertices. This affects the cyclic transition rule. No transitive query can make a merger.

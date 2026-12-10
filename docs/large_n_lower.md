@@ -16,7 +16,7 @@ $$
  Q(n,k,m)\ \ge\ c\frac{n+m\ln n}{k}- C m\ln^2 P.
 $$
 
-Consequently the upper bound of order $(n+m\ln(n/k))/k$ is attained whenever $\ln n\ge C' k \ln^2(100 k (1+\ln n))$. In particular, this proves the natural log is necessary even when $k$ grows arbitrarily slowly with $n$. This result addresses one parameter regime. It does not provide a matching lower bound at $n=k^2$.
+Consequently the upper bound of order $(n+m\ln(n/k))/k$ is attained whenever $\ln n\ge C' k \ln^2(100 k (1+\ln n))$. In particular, this proves the natural log is necessary even when $k$ grows arbitrarily slowly with $n$. The [smooth potential](smooth_energy.md) extends this range to $\ln n\ge C' k\ln(2k)$ with a different absolute constant. The [large-window construction](large_windows.md) treats $n=k^2$ separately.
 
 ## Setup and response rule
 

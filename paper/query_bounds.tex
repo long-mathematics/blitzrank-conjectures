@@ -27,7 +27,7 @@ Write $Q(n,k,m;G^*)$ for the number of calls made by the specified scheduler on 
 \begin{equation}\label{eq:scale}
 \B(n,k,m)=\frac{n-1}{k-1}+\frac{m-1}{k-1}\log_k m.
 \end{equation}
-The published conjecture asserts $Q=O(\B)$ over all tournaments. We distinguish an absolute implied constant, independent of all three parameters, from a constant allowed to depend on a fixed $k$.
+Conjecture~63 of \cite{blitzrank} asserts $Q=O(\B)$ over all tournaments. We distinguish an absolute implied constant, independent of all three parameters, from a constant allowed to depend on a fixed $k$.
 
 \paragraph{Status of this note.}
 The fixed-$k$ statement and the fixed-$m$ statement uniformly over $k$ are proved below for all tournaments. The companion paper \cite{negative} disproves the statement with one absolute constant by forcing $\Omega(k\sqrt{\ln k})$ queries at $n=m=k^2$, where $\B=3(k+1)$.
@@ -92,7 +92,7 @@ Consequently,
 \[
 Q=O\!\left(n[1+\log\min\{k,m\}]+m\log m\right)
 \]
-with absolute constants. In particular, Conjecture 63 holds for every fixed $k$, with an implied constant allowed to depend on $k$. For every fixed target size $m$, the bound is $O(n)$ uniformly in $k$.
+with absolute constants. In particular, Conjecture 63 holds for every fixed $k$, with an implied constant allowed to depend on $k$. For fixed $m$ this gives $O_m(n)$ uniformly in $k$. Corollary~\ref{cor:fixed-target} below improves this to $O_m(n/k)$.
 \end{theorem}
 \begin{proof}
 Charge the final query separately. Let $S$ be the set of all original vertices resolved and conceptually removed strictly before that final query, and put $s=|S|<m$. Each SCC throughout this earlier execution is either contained in $S$ or disjoint from $S$: SCCs never split, and all members of an SCC resolve together. Call the former components marked. In particular, an unmarked component is never output during the execution being charged.
@@ -307,10 +307,12 @@ $k$ & $Q$ & $Q/k$ & $\B=3(k+1)$\\
 \end{center}
 The largest calculations use the compressed simulator; they have not all been independently replayed by the explicit-reachability implementation. The small fixed-input certificates have that stronger validation. The proof of an unbounded ratio in \cite{negative} uses a separate construction based on ratios of subtree sizes.
 
-\section{The remaining gap}
-The established bounds prove the conjecture at every fixed arity and at every fixed target size, the latter uniformly over query capacities. The absolute-constant version fails by \cite{negative}. The sharp worst-case order is still unknown. At $n=m=k^2$ the lower bound is $\Omega(k\sqrt{\ln k})$ even for transitive inputs, while both the epoch theorem and the complementary theorem give $O(k^2)$.
+\section{Uniformity and the remaining question}
+Theorem~4 and Corollary~\ref{cor:fixed-target} prove the bound for each fixed $k$ and for each fixed $m$, respectively. The transitive orders in \cite{negative} rule out one absolute constant. At $n=m=k^2$ they require $\Omega(k\sqrt{\ln k})$ calls, whereas $\B=3(k+1)$.
 
-The underlying oracle does permit more efficient sorting schedules: Beigel and Gill's classical work gives the order $n\log n/(k\log k)$ for unrestricted $k$-sorter algorithms \cite{beigel}. The extra cost in \cite{negative} is incurred by the greedy scheduler. The forest reduction isolates the latter question as a concrete process of selecting shallow forest ideals and replacing them by chains, with SCC contractions in the general case.
+The companion \href{https://github.com/long-mathematics/blitzrank-conjectures/blob/main/docs/large_windows.md}{large-window construction} and \href{https://github.com/long-mathematics/blitzrank-conjectures/blob/main/docs/uniform_bounds.md}{uniform estimates} give $\Theta(k\ln k)$ on that diagonal, even for total orders. The separate \href{https://github.com/long-mathematics/blitzrank-conjectures/blob/main/docs/transitive_characterization.md}{research proof for transitive inputs} gives the order $(n+m\ln(2n/k))/k$. Whether this order holds on arbitrary tournaments for all partial targets remains open.
+
+For full sorting, Beigel and Gill give the order $n\log n/(k\log k)$ for unrestricted $k$-sorter algorithms \cite{beigel}. The extra cost in \cite{negative} is incurred by the greedy scheduler. The forest reduction isolates the latter question as a concrete process of selecting shallow forest ideals and replacing them by chains, with SCC contractions in the general case.
 
 \begin{thebibliography}{9}
 \bibitem{blitzrank}
@@ -321,7 +323,7 @@ arXiv:2602.05448v4, 25 May 2026. Algorithm 1 and Appendix K, especially Conjectu
 \bibitem{beigel}
 R. Beigel and J. Gill,
 \emph{Sorting $n$ objects with a $k$-sorter}.
-Author-hosted abstract and paper link:
+Author-hosted abstract and paper.
 \url{https://www.cis.temple.edu/~beigel/papers/bg-ksort-ieeetoc.html}.
 \bibitem{negative}
 C.~D.~Long,

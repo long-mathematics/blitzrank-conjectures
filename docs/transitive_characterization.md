@@ -11,6 +11,8 @@ $$
 
 The constants are absolute. This is a statement about the particular scheduler in [Agrawal, Nguyen and Kiela, Conjecture 63](https://arxiv.org/html/2602.05448v4#A11.SS3). The maximizing order can depend on $m$. The proof below gives matching orders of growth. It makes no optimality claim for general algorithms.
 
+The [resolution of Conjecture 63](conjecture_63.md) is independent of this characterization. That note also derives the ratio to the proposed scale for arbitrary parameter families.
+
 ## Proof map
 
 The [uniform upper bound](uniform_bounds.md) counts gains in subtree size and packs positions of comparable size at each depth. The first output always takes $\lceil(n-1)/(k-1)\rceil$ calls. It remains to force the logarithmic part. We use the following three ranges.

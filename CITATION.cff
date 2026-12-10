@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this repository if you use its proofs, code, or certificates."
-title: "BlitzRank conjectures: a transitive counterexample and query bounds"
+title: "BlitzRank conjectures: query bounds and a transitive counterexample to Conjecture 63"
 type: software
 authors:
   - family-names: Long
