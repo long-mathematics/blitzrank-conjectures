@@ -2,11 +2,11 @@
 
 Christopher D. Long
 
-**The proposed upper bound fails with one constant independent of $n,k,m$.** A family of fixed total orders suffices. The positive results for fixed $k$ and fixed $m$ both hold over arbitrary tournaments. The disproof and these two positive results are independent of the longer [three-parameter proof](transitive_characterization.md).
+**The proposed upper bound fails with one constant independent of $`n,k,m`$.** A family of fixed total orders suffices. The positive results for fixed $`k`$ and fixed $`m`$ both hold over arbitrary tournaments. The disproof and these two positive results are independent of the longer [three-parameter proof](transitive_characterization.md).
 
 ## Statement and scope
 
-Agrawal, Nguyen and Kiela formulate the top-$m$ query-complexity conjecture in [Appendix K.3 of arXiv:2602.05448v4](https://arxiv.org/html/2602.05448v4#A11.SS3). Let $Q_G(n,k,m)$ count calls by their deterministic BlitzRank† scheduler on a hidden tournament $G$. Write $Q_{\rm all}$ for the maximum over all such $G$ and $Q_{\rm tr}$ for the maximum over total orders. Thus $Q_{\rm tr}\le Q_{\rm all}$.
+Agrawal, Nguyen and Kiela formulate the top-$`m`$ query-complexity conjecture in [Appendix K.3 of arXiv:2602.05448v4](https://arxiv.org/html/2602.05448v4#A11.SS3). Let $Q_G(n,k,m)$ count calls by their deterministic BlitzRank† scheduler on a hidden tournament $G$. Write $Q_{\rm all}$ for the maximum over all such $G$ and $Q_{\rm tr}$ for the maximum over total orders. Thus $Q_{\rm tr}\le Q_{\rm all}$.
 
 The legal triples satisfy $n\ge2$, $2\le k\le n$ and $1\le m\le n$. The algorithm requests the induced tournament on up to $k$ items. On total orders it receives their complete ranking. The required output is the ordered top $m$, with ties allowed within a strongly connected component of a hidden tournament. See the [model and stopping rule](model.md) for details.
 
@@ -31,11 +31,11 @@ The source calls this **Conjecture 63** in [v3](https://arxiv.org/html/2602.0544
 
 [Theorem 1 of the counterexample manuscript](../paper/uniform_counterexample.pdf) constructs one permutation $\pi$ for each $n=rk$, $r,k\ge2$ integral, such that **all** $m$ satisfy
 
-$$
+```math
 Q_\pi(n,k,m)\ge
 \frac{1}{2k}\sum_{i=1}^{m}
 \sqrt{\max\!\left\{0,\ln\frac{n-i+1}{k}\right\}}.
-$$
+```
 
 Take $n=m=k^2$. At least half the summands are at least $\sqrt{\ln(k/2)}$, whereas $\log_k(k^2)=2$. Consequently
 
@@ -55,11 +55,11 @@ The construction orders the selected vertices along paths in the forest of known
 
 The [epoch estimate](../paper/query_bounds.tex) holds for arbitrary tournaments with an absolute implied constant,
 
-$$
+```math
 Q_{\rm all}=O\!\left(
 \frac{n[1+\ln\min\{k,m\}]+m\ln m}{k}+m
 \right).
-$$
+```
 
 * With $k$ fixed this is $O_k(n+m\ln m)$. For $m\ge2$ we have $m-1\ge m/2$, and the $m=1$ case follows from the first term. Hence the bound is $O_k(\mathcal B)$.
 * With $m$ fixed it is $O_m(n/k)$ because $n/k\ge1$. The first output alone requires $\lceil(n-1)/(k-1)\rceil$ calls. In particular ordered top-three selection costs $\Theta(n/k)$ uniformly over capacities.
@@ -87,9 +87,9 @@ Thus $Q_{\rm tr}=O((n+m\ln m)/k)$. The first summand is at most $\mathcal B$, an
 
 The [longer research proof](transitive_characterization.md) is pending independent verification. It gives
 
-$$
+```math
 Q_{\rm tr}(n,k,m)=\Theta\!\left(\frac{n+m\ln(2n/k)}{k}\right)
-$$
+```
 
 for every triple. The maximizing permutation may depend on $m$. Two consequences make the roles of $k$ and $m$ explicit.
 
@@ -97,13 +97,13 @@ for every triple. The maximizing permutation may depend on $m$. Two consequences
 
 **Ratio on any triple.** Put $x=(m/n)\ln(2n/k)$ and $a=\ln k$. Uniformly,
 
-$$
+```math
 \mathcal B\asymp\frac nk(1+x/a),
 \qquad
 \frac{Q_{\rm tr}}{\mathcal B}
 \asymp \frac{1+x}{1+x/a}
 \asymp 1+\min\{x,a\}.
-$$
+```
 
 Indeed $\mathcal B\asymp(n+m\ln m/a)/k$ by the elementary bounds above. In this expression replacing $m\ln m$ by $m\ln(2n/k)$ changes the numerator by at most a constant times $n$, since the difference before division by $a$ is $m\ln(n/m)-m\ln(k/2)$, and $a\ge\ln2$. Both numerators are at least $n$. The final comparison follows by splitting at $x=a$.
 

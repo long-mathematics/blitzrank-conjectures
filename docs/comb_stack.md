@@ -13,10 +13,10 @@ $$
 Here $E$ counts selected branches below the arm prefixes, specified only for pop. If the equation holds then the first $D$ levels contain precisely $k$ cells and the query is forced. To make a desired comb, take old connecting vertices first. Use the last selected cells of ordinary arms as markers at positions $c_i$ relative to the first such marker. The first marker resolves. For each later marker the untouched continuation of its arm becomes the required side branch. Interior cells between markers are specified below. After the last side marker put the new final arm, either the selected endpoint of one more ordinary arm (thus saving one cell in that arm) or a newly prepared packet or stack. Every old vertex other than a side or final marker, a spacer, or a specifically reserved cell in a new object is resolved before the first marker.
 
 Put
-$$
- w=\lfloor B/8\rfloor,\quad d=\lfloor B/6\rfloor,\quad e=\lfloor B/5\rfloor,
+```math
+w=\lfloor B/8\rfloor,\quad d=\lfloor B/6\rfloor,\quad e=\lfloor B/5\rfloor,
  \quad M=100B,\quad s=35B.
-$$
+```
 Choose $\tau$ from $5B,5B+1$ so that $h+\tau+d\ne M-\tau$. Set $U=M-\tau-w-s-e$ and $\ell=h+\tau$. A newly created packet has a prefix of $M+w$ cells followed by a payload $B_j$. A $B_j$ is formed from two $B_{j-1}$ trees by concatenating their initial $h$-stems. A $B_0$ comes from a fresh long ordinary arm.
 
 A ready stack has a unary prefix of $U$ cells through a fork. Its children are a left input tree with $\tau$ disposable cells above it, and an auxiliary path with $\ell+d$ cells through its last vertex. That last vertex has as children the unused continuation of its ordinary row and, if present, the entire previous ready stack. A newly pushed stack has instead $M-\tau=U+w+s+e$ cells through the first fork, and will become ready by three successive prefix selections of $w,s,e$.
@@ -55,9 +55,9 @@ The two sets of $G$ and $G'$ cells can be consecutive pieces of the list of sele
 **Entry.** Suppose new ordinary arms have become available, and the guarded object has stayed intact except that some initial part of its $G$ guard has been consumed. Suppose at least $8B$ of that guard remains when the arm can be given prescribed exposures as in the comb. Write $R$ for the guard remaining. The required exposure through the marker on $A$ is $L=R+3B$. Split $L$ into $N=\lceil L/(k/200)\rceil$ nearly equal positive pieces. Each is between $4B$ and $k/200+1$ for sufficiently large $p$, $N\le120$. Use ordinary comb calls with the listed filler rule and one such special exposure per call in succession. The previous call or setup places the guarded object at its first prescribed offset. The new $V$ when present uses $3B$ in each. Use two final ordinary arms tied at the minimum of the consecutive ordinary lengths as in $H$. In each nonfinal call the guard endpoint becomes an ordinary side marker with the next desired special length. The final call takes the last piece and reaches exactly the endpoint on $A$. In that call only, include $E=B$ extra cells below the earlier $C$ marker, since the two markers are $B$ positions apart.
 
 In the final response put the old path, remaining guard and old $C$ marker into the initially resolved part. Use the endpoint of the additional $B$ cells on $C$ as a side marker for $C$, and the endpoint on $A$ as a side marker releasing both $A$ and the ordinary continuation of length at least $G'$. These two markers are incomparable. Prescribe the postponed pop as the next $H$ with
-$$
+```math
 q_C=h+M-3B,\qquad q_A=h+U-B+\tau,\qquad E=\ell.
-$$
+```
 Count $q_A$ twice because of the tied continuation. The widths satisfy all the numerical conditions. Perform this pop in the usual way with $U-B$ in place of $U$, reserving $w+3B$ cells instead of $w$ from the left prefix $\tau$ for the resulting packet. The $M-3B$ on the right give exactly $M+w$ altogether. All deeper stored frames return unchanged.
 
 The continuation ending in discarded material is a passive ordinary arm for this session only. Its single exposure tied with $A$ costs at most $h+110B$. Give it no filler or active role, so its other exposures are short and never reach the end of its $G'$ unary cells. It will join the other discarded arms at the next exit. The bounded extra calls for entry and exit cost at most $O(B)$ dormant cells and a bounded number of distinct filler roles, immaterial for sufficiently large $p$.
@@ -73,16 +73,16 @@ In the next call the stack object contributes at most $J+2\sqrt{k}+3$ cells. Ind
 Take the completely selected branch vertices (both their children selected) after the $J$ guard cells. On each of their exposed rows, preserve its selected endpoint as a marker. Leave the still-selected terminal part of the old spine and its attachments unchanged in their original order. This terminal part consists of at most two vertices because the first branch vertex missing any child can have at most one child in the final level. If it has one selected child, list the vertex and then that child. Appending this part after the unallocated replacement markers restores the original order of all remaining supply branches. Each replacement marker has its unused row as side child. The last replacement marker has the old terminal piece as continuation. None of these orderings violate the old ancestor relations.
 
 Give the first $p$ selected rows to the next session. Of the selected cells on the remaining exposed rows there are at least
-$$
- k-2J-O(\sqrt{k})-p(2\sqrt{k}+3)>0.8k
-$$
+```math
+k-2J-O(\sqrt{k})-p(2\sqrt{k}+3)>0.8k
+```
 interiors not needed as markers. These provide all spacers in the next comb, and a new guard of $\lfloor0.55k\rfloor$ cells before the restored rooted supply. The discarded excess initial parts of these rows can go before the first comb marker, as can the old stack-guard interiors and the first $p$ row interiors. Use the stack-guard endpoint as a side marker at the first entry exposure prescribed above. Use the $p$ selected ordinary endpoints as the ordinary markers of that entry comb, assigning them filler and short exposures as usual. The new $V$ is the final arm, tied with the shortest ordinary marker, so omit its usual $3B$ contribution in calculating the first profile and use that final ordinary width instead. In the next call, its endpoint can again be given the usual $3B$ side exposure. Spacers and the new guard require at most $k/20+0.55k$ cells, all supplied before their donor endpoints. The first marker resolves, giving exactly the required entry state.
 
 Order of the supply is preserved while its first $p$ rows are used. If sessions always remove this many rows and begin with sufficiently many long rows, any one row can have been exposed in at most $2\sqrt{k}/p+O(1)$ activations before use, at a cost of at most $2\sqrt{k}+3$ cells per exposure. In particular row lengths initially exceeding $0.9k$ stay above $0.8k$ during activation. This reasoning concerns the supply arrangement and is independent of the contents of the stack.
 
 ## Final link for the prescribed-depth rotations
 
-For $a\ge5$ and $k=ah+b$ with $0\le b<h$, finish the assembly as follows. Write $C_j^-$ for a $B_j$ missing one of the two $B_0$ streams attached to its root's $h$th cell (one of the two is the main continuation). Then $C_1^-=B_0$, and linking $C_{j-1}^-$ first and $B_{j-1}$ second yields $C_j^-$. An isolated $B_0$ result in this recursion can be made by a birth using one ordinary input of length $h+M+w$ in place of the two inputs. The same slot and spacer rules apply. The bounded gap between prospective pops still holds. A push after this exceptional birth is followed by a usual birth and a pop.
+For $a\ge5$ and $k=ah+b$ with $0\le b<h$, finish the assembly as follows. Write $C_j^-$ for a $B_j$ missing one of the two $B_0$ streams attached to its root's $`h`$ th cell (one of the two is the main continuation). Then $C_1^-=B_0$, and linking $C_{j-1}^-$ first and $B_{j-1}$ second yields $C_j^-$. An isolated $B_0$ result in this recursion can be made by a birth using one ordinary input of length $h+M+w$ in place of the two inputs. The same slot and spacer rules apply. The bounded gap between prospective pops still holds. A push after this exceptional birth is followed by a usual birth and a pop.
 
 Prepare $X=B_{a-2}$ and then $Y=C_{a-2}^-$, as if performing their binary link. In this last pop the older stack is empty. The auxiliary branch associated with this frame simply ends in an ordinary continuation, and its selected endpoint is therefore a disposable ordinary marker. If $b>0$ select one additional raw auxiliary row of length $8B$ in this pop. This length does not collide with either main input length, an ordinary slot, the reserved $V$, or a filler.
 

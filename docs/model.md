@@ -28,7 +28,7 @@ On transitive inputs, a ranking oracle returning the true order of the queried i
 
 For a nontransitive induced tournament, a returned linear ranking does not in general disclose all pairwise edges. Its relation to a fixed hidden tournament must be specified separately. The all-tournament upper bounds in this repository use the full induced-tournament oracle.
 
-An oracle that returns only its local top $r$ has a different answer alphabet. The entropy bound for that model is given in [selection_bounds.md](selection_bounds.md). Merely asking for a global top-$m$ answer does not change the full-ranking oracle's alphabet from $k!$ to $k!/(k-m)!$: tail comparisons remain available and can affect later queries.
+An oracle that returns only its local top $r$ has a different answer alphabet. The entropy bound for that model is given in [selection_bounds.md](selection_bounds.md). Merely asking for a global top-$`m`$ answer does not change the full-ranking oracle's alphabet from $k!$ to $k!/(k-m)!$: tail comparisons remain available and can affect later queries.
 
 ## Comparison with the released code
 

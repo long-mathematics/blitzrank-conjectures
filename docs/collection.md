@@ -53,13 +53,13 @@ One boundary case matters. Only a row with a clean spine parent is immediately a
 The number of selected queue and spine cells, trailing markers, endpoints and terminal guard cells is $O((c+1)\sqrt{k})=o(k)$. All other selected cells of the supply are ordinary row interiors, so at least $0.85k$ interiors are available. In particular more than $p$ independent rows are reached since any one supplies at most $2\sqrt{k}+5$ cells. Excluding the $p$ chosen rows leaves over $0.8k$ interiors. These furnish the initial spacers and up to $\lfloor0.56k\rfloor$ cells for the guard of $V$. The final side markers of all donors follow that guard. Put the selected clean old connectors and the unneeded initial row pieces first, respecting all old paths. After the chosen markers and the guard concatenate the remaining queue markers, additional row markers, replacement private markers and unchanged terminal piece in this order. If the final private marker's continuation down the terminal guard was selected, restore its selected segment last. This is an ancestor extension. At the very first activation use the first broad profile of the assembly note with $V$ last, tied at the shortest ordinary exposure. With a paused object use the re-entry profile. A dummy row can be placed as a discarded endpoint behind the new terminal guard in the last growth call, with the virtual convention thereafter.
 
 Here is a length check independent of the tie rule. Use at most
-$$
- N_c=\left\lfloor \frac{ck}{100p}\right\rfloor
-$$
+```math
+N_c=\left\lfloor \frac{ck}{100p}\right\rfloor
+```
 sessions before retiring this supply. The queue has length $O((c+1)\sqrt{k})$. It increases only on a cut reaching the private list, in which case both its old length and the newly reached number of rows obey this bound. Thus any row waits $O(c+1)$ activations after it first enters the queue, at cost $O((c+1)\sqrt{k})=o(k)$ cells. At one activation the numbers of spine vertices advanced in any two private combs differ by at most $c+4$, from their starting depths and the possible partial last level. Their total advance over the interval is at most $p N_c$ plus the final queue size and $O(c)$ for unqueued side rows, since each advanced spine position has a private side row either made available or still at a marker. Consequently each advances by at most
-$$
- k/100+O((c+1)\sqrt{k})+O((c+4)N_c)=k/100+o(k).
-$$
+```math
+k/100+O((c+1)\sqrt{k})+O((c+4)N_c)=k/100+o(k).
+```
 The full private lengths therefore persist up to the stated allowance and each activated ordinary row has more than $0.9k$ cells. This also supplies a first-failure justification for the estimates. In a terminal piece replay keep any already partly used side arm in its original order, so such a replay does not shorten it.
 
 If further assembly is needed, use a [longer exit](block_guard.md) on the last session and give up the unused queue and private combs. They are now ordinary material. The other root $V$ still has its guard and contains all untouched foreign blocks. Its ordinary paths have bounded initial degree. Navigation may therefore start again. If the computation instead finishes, the final release only needs to leave the unused material available for a new unprotected search. No assumption on the shape of discarded material below the guard is necessary.

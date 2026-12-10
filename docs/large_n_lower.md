@@ -105,9 +105,9 @@ If $y\ge s$, the first pairing in the previous paragraph gives at least $\ln^2(x
 
 After setup, for a stage with more than $P^4$ initial roots we will not need individual root swap bounds. Write $D$ for its initial root count. With at most $\lfloor D/(k-1)\rfloor$ regular calls, the sum of the uncapped forward log gains over its incoming child list is at most $L$, by telescoping from prefix 1. Thus at least half its entries have $\ln(1+b_i/s_i)\le2L/D$, and hence $s_i/b_i\ge D/(4L)$. The incoming child energy is at least
 
-$$
+```math
 \frac{D}{2}\min\{T^2,\ln^2(D/(4L))\}.
-$$
+```
 
 All the regular links produced in the stage have energy at insertion bounded by $g^2+Th$, where $g=\ln(1+b/a)$ and $h=\ln(1+a/b)$. Indeed $\ln(a/b)=h-g$. Within one regular call the sum of $h$ telescopes to $\ln(S_k/b_1)\le\ln k+\ln(\max b_i/\min b_i)$. The next selected minimum is at least the current selected maximum. Therefore the sum over the whole stage of regular link energies, before prescribed adjacent swaps, is at most
 

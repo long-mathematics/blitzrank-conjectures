@@ -63,9 +63,9 @@ While there are more than $k$ residual roots, a query combines $k$ roots into on
 
 The exact worst-case count is
 
-$$
+```math
 \boxed{\max_{G^*}Q(n,2,2;G^*)=n-2+\lceil\log_2 n\rceil.}
-$$
+```
 
 The initial $n-1$ comparisons combine the two smallest tree weights at every step. This is the unit-weight Huffman construction, whose binary comparison tree has maximum leaf depth $\lceil\log_2 n\rceil$. If the winner's leaf has depth $d$, it directly defeated $d$ roots. Removing the winner exposes those $d$ trees, and exactly $d-1$ further comparisons find the runner-up. To attain the upper bound, at each initial link let the root with more previous direct wins win again. Inductively, the surviving champion lies at maximum depth in the binary comparison tree. These answers are consistent with a fixed total order because the revealed graph is acyclic.
 
@@ -81,11 +81,11 @@ $$
 
 with an empty sum for $m=1$. The stronger conjecture is
 
-$$
+```math
 \boxed{\max_{G^*}Q(n,2,m;G^*)=H(n,m).}
-$$
+```
 
-This expression is a classical upper bound for **ordered top-$m$ tree selection**. That does not automatically prove it for BlitzRank's specified two-smallest-tree scheduler. The assertion above remains unproved in general.
+This expression is a classical upper bound for **ordered top-$`m`$ tree selection**. That does not automatically prove it for BlitzRank's specified two-smallest-tree scheduler. The assertion above remains unproved in general.
 
 For full sorting,
 
@@ -97,7 +97,7 @@ This is the familiar worst-case mergesort count. The conjecture concerns the exa
 
 ### Attribution: Kislitsyn and Hadian–Sobel solve different tasks
 
-[Kislitsyn's 1964 paper](https://www.mathnet.ru/eng/smj5024), *On the selection of the kth element of an ordered set by pairwise comparisons*, is the source credited for the ordered-top-$m$ tree-selection bound. [Yao's 1974 thesis](https://dspace.mit.edu/entities/publication/442c3c68-c182-411a-8a89-39a29623c1c9), printed page 3, explicitly distinguishes two quantities:
+[Kislitsyn's 1964 paper](https://www.mathnet.ru/eng/smj5024), *On the selection of the kth element of an ordered set by pairwise comparisons*, is the source credited for the ordered-top-$`m`$ tree-selection bound. [Yao's 1974 thesis](https://dspace.mit.edu/entities/publication/442c3c68-c182-411a-8a89-39a29623c1c9), printed page 3, explicitly distinguishes two quantities:
 
 | Task | Classical upper bound | Attribution in Yao |
 |---|---|---|
@@ -135,13 +135,13 @@ python3 code/verify_pairwise_bounds.py --full
 
 The command writes [results/pairwise.json](../results/pairwise.json). Default execution without `--full` uses exhaustive $n\le8$ and adversarial $n\le300$. The options `--exhaustive-max-n`, `--heavy-max-n`, and `--output` select other ranges and an output path. Exhaustive enumeration grows factorially.
 
-The verifier labels the exact formula as a conjecture. Finite agreement and the construction of fixed adversarial inputs are evidence, not an all-$n$ proof.
+The verifier labels the exact formula as a conjecture. Finite agreement and the construction of fixed adversarial inputs are evidence, not an all-$`n`$ proof.
 
 ## Entropy depends on the feedback model
 
 There are two separate choices: what the algorithm must output, and what a query reveals. A small output target does not by itself reduce the alphabet of a full-ranking query.
 
-For a strict hidden total order, the number of possible **ordered** top-$m$ outputs is
+For a strict hidden total order, the number of possible **ordered** top-$`m`$ outputs is
 
 $$
 (n)_m=\frac{n!}{(n-m)!}.
@@ -171,7 +171,7 @@ q\ge\left\lceil
 }
 $$
 
-If only the unordered set of the global top $m$ is requested, replace the numerator by $\ln\binom{n}{m}$. These lower bounds are unaffected by adaptivity: a deterministic depth-$q$ decision tree with at most $A$ answers per query has at most $A^q$ leaves.
+If only the unordered set of the global top $m$ is requested, replace the numerator by $\ln\binom{n}{m}$. These lower bounds are unaffected by adaptivity: a deterministic depth-$`q`$ decision tree with at most $A$ answers per query has at most $A^q$ leaves.
 
 For the horse parameters $(n,k,m)=(25,5,3)$, full-ranking feedback gives an ordered-output counting bound of two queries. Reporting only the ordered first three within each race gives $A=5\cdot4\cdot3=60$ and raises the bound to three. For an unordered global top-three set, the latter counting bound remains two. None of these simple entropy bounds proves the seven-race minimum.
 

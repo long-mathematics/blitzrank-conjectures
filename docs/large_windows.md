@@ -29,7 +29,7 @@ In a forest $F_{a-1}$ the first $h$ levels of $a$ roots contain $ah$ main cells.
 
 Normally concatenate the main stems in the displayed order. For $b>0$ first displace the first $b$ vertices of the **second** stem to the very start of the response. In their place in the second stem, take its original cells $b+1,\ldots,h-b$, the $b$ auxiliary cells in order, and then the original final $b$ cells. This has length $h$, since $2b<h$. The auxiliary cells occur after their old parent, and both the old second stem and every other stream retain their order. The auxiliary tail becomes an extra child exactly at position $h-b$ of the new second stem. The displaced cells were interior unary vertices. They resolve together with the first stem, which has retained no extra outside child other than its usual children at position $h$.
 
-The linked suffix is a new $B_{a-2}$ with the auxiliary attachment when applicable. The children of the old first stem give $F_{a-2}$ by putting its continuation last. Thus this is the same state again. Every $2^j$ applications of this rotation at level $j$ advance every main stream exactly once by $h$, disregarding the internal replacements by auxiliary cells. Indeed the two halves of $F_j$ are a linked $F_{j-1}$ and an unlinked $F_{j-1}$. Each step swaps their roles, advancing the formerly linked half by one level-$j-1$ step. At level zero the single stream advances. Displacement of $b$ cells from the next winner is balanced by the insertion of $b$ cells in the same stem and changes none of its descendant subtrees. This proves the count by induction.
+The linked suffix is a new $B_{a-2}$ with the auxiliary attachment when applicable. The children of the old first stem give $F_{a-2}$ by putting its continuation last. Thus this is the same state again. Every $2^j$ applications of this rotation at level $j$ advance every main stream exactly once by $h$, disregarding the internal replacements by auxiliary cells. Indeed the two halves of $F_j$ are a linked $F_{j-1}$ and an unlinked $F_{j-1}$. Each step swaps their roles, advancing the formerly linked half by one level-$`j-1`$ step. At level zero the single stream advances. Displacement of $b$ cells from the next winner is balanced by the insertion of $b$ cells in the same stem and changes none of its descendant subtrees. This proves the count by induction.
 
 Initial main streams of length at least $k/3$ suffice. The total auxiliary usage is at most $br\lfloor a/8\rfloor=o(k)$ since $r\le p+1$ and $a=O(\ln p)$. One fresh auxiliary row is enough.
 
@@ -37,15 +37,15 @@ Initial main streams of length at least $k/3$ suffice. The total auxiliary usage
 
 We describe preparations from long rows without any contraction. In an arrangement of $P$ arms, each arm is a currently separate subtree with a long unary prefix. A comb is formed by attaching the first arm at depth $c_1=0$, then using a second root that follows a path with an arm starting at each of the depths
 
-$$
- 0<c_2<\cdots<c_{P-1}=c_P.
-$$
+```math
+0\lt c_2<\cdots\lt c_{P-1}=c_P.
+```
 
 More precisely the path has $c_{P-1}$ vertices, with a child arm $i$ at the path vertex of depth $c_i-1$ for $2\le i<P$, and arm $P$ continues the path after that last vertex. Let $q_i=D-c_i$ for an integer $D>c_P$. If all arms have an unbranched prefix of $q_i$ vertices (branching at its last vertex allowed), the first $D$ levels contain
 
-$$
-c_P+\sum_{i=1}^P q_i=D+\sum_{i<P} q_i=P D-\sum_{i<P}c_i
-$$
+```math
+c_P+\sum_{i=1}^P q_i=D+\sum_{i\lt P} q_i=P D-\sum_{i\lt P}c_i
+```
 
 vertices. Thus any strictly decreasing sequence $q_1>\cdots>q_{P-1}=q_P>0$ with $2q_1+q_2+\cdots+q_{P-1}=k$ prescribes the exact next query. All cells at depths $0,\ldots,D-1$ are taken, so no tie issue arises.
 
@@ -115,9 +115,9 @@ For a partial target this coarse estimate on the rotations is replaced by $h+b$ 
 We now extend the lower bound to **every** $p\le k$, in particular $n=k^2$ and all $m$. All new inequalities are for sufficiently large $k$. Assume $k<1000(p+1)^2$, so $\sqrt{k}/40\le p\le k$. It suffices to treat $m\ge pk/\ln(2p)$.
 
 The local construction above can be used on
-$$
- P=\left\lfloor\frac{\sqrt{k}}{10^5\ln k}\right\rfloor
-$$
+```math
+P=\left\lfloor\frac{\sqrt{k}}{10^5\ln k}\right\rfloor
+```
 ordinary arms of length at least $0.95k$ and one extra arm with an arbitrary subtree behind a unary guard of length at least $0.9k$. Start with the arms in a comb with consecutive markers, the extra arm last. Use the construction with $p$ there replaced by $P+1$, and the local target $Pk$. Start at the first broad call. The same depth estimates apply. Assign the extra arm an ordinary passive position throughout, never making it a donor, filler, primitive, auxiliary or spacing reserve. Give it a late unused marker in the final broad response. There are ample ordinary arms for all roles. The bounds on broad and passive exposures leave more than $0.8k$ of the guard. The final long stream shields its marker throughout the rotations. This costs $\Omega(P\ln k)$ calls before the guarded subtree is reached. We will also use the construction when the guard has no prescribed length beyond its initial $0.9k$.
 
 ### Maintaining the supply of rows
@@ -133,9 +133,9 @@ For clarity, when at least $p/2$ rows remain, the first $400\sqrt{k}$ levels of 
 ### Taking and releasing a batch
 
 At the next full cut of the compact comb, the first $P$ rows are all reached through completely selected branching vertices. Refresh as above with one modification. Put all fully internal branching vertices and the first $P$ selected row interiors first. Place the $P$ corresponding endpoints consecutively, then all remaining free row interiors, and only then the remaining replacement markers and the unchanged terminal piece. The free interiors number at least
-$$
- k-O(\sqrt{k})-400P\sqrt{k}>0.9k
-$$
+```math
+k-O(\sqrt{k})-400P\sqrt{k}>0.9k
+```
 since only $O(\sqrt{k})$ branching vertices and endpoints can occur. The first endpoint resolves. The result is exactly the local comb on $P$ ordinary arms with an additional guarded arm, hiding the rooted comb of remaining supply rows. Apply the local construction.
 
 To release the batch, extend the run by putting all selected vertices outside the remaining guard and its subtree first, in ancestor order. Until the protected comb is reached, a selected portion of the guard is the final part of the answer, so the guard stays intact unless its path begins to resolve. When this happens the whole outside has resolved, since no outside child hangs from a guard vertex. If a call reaches the protected comb, every outside vertex must be selected. Indeed a first omitted outside vertex has depth at least the maximum selected depth. After diverging from the guard path, its ancestor path would supply at least the length of the guard minus one further selected vertices, besides the more than $0.8k$ guard cells. This exceeds capacity. Apply the partial refresh to the selected part of the rooted supply comb, after the outside vertices and guard. Extracting the trunk restores precisely the compact supply comb. If the guard resolves without touching the supply, no refresh is needed. The release procedure terminates since every response reduces the number of roots or extracts a vertex.
@@ -143,7 +143,7 @@ To release the batch, extend the run by putting all selected vertices outside th
 Only the first $O(\sqrt{k})$ supply rows can be touched in an extraction or a partial refresh. Every batch removes the first $P$ rows and preserves the order of the remaining ones. Thus any remaining row can be touched in at most $O(1+\sqrt{k}/P)=O(\ln k)$ batches, each costing it $O(\sqrt{k})$ cells, plus $O(\sqrt{k})$ cells in normalization. A first failure argument therefore keeps every ordinary supply row above $0.95k$ before and upon its use. The exceptional terminal chain, if short, stays beyond the depth cut since we use at most $p/10$ rows. If long, it stays last and has length at least $k/2-o(k)$. These facts justify the depth and length estimates simultaneously.
 
 The number of vertices extracted per batch including its release is at most $(P+4)k$. Indeed they are from its $P$ rows, the cut forming the guard, the cut at release, or the first supply branching vertex. Thus we can complete
-$$
- \left\lfloor \frac{m}{10Pk}\right\rfloor
-$$
+```math
+\left\lfloor \frac{m}{10Pk}\right\rfloor
+```
 batches before $m$ outputs. This is $\Omega(m/(Pk))$ since $m\ge pk/\ln(2p)$ and $p\ge\sqrt{k}/40$. Their total cost is $\Omega((m/k)\ln k)$, which proves the claimed extension in combination with the initial sorts. Bounded exceptional values of $k$ are absorbed by the first-output lower bound.
