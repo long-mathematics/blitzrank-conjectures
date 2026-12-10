@@ -4,10 +4,10 @@ Christopher D. Long
 
 **Research proof, pending independent verification.** Let $Q_{\rm tr}(n,k,m)$ be the maximum number of calls by the predecessor-count, then descendant-count scheduler on a fixed total order, with fixed ID ties. The query returns the whole ranking on up to $k$ items. The stopping rule requires an ordered prefix of $m$ items. For $2\le k\le n$ and $1\le m\le n$ the proposed characterization is
 
-$$
+```math
 \boxed{\displaystyle Q_{\rm tr}(n,k,m)
   =\Theta\!\left(\frac{n+m\ln(2n/k)}{k}\right).}
-$$
+```
 
 The constants are absolute. This is a statement about the particular scheduler in [Agrawal, Nguyen and Kiela, Conjecture 63](https://arxiv.org/html/2602.05448v4#A11.SS3). The maximizing order can depend on $m$. The proof below gives matching orders of growth. It makes no optimality claim for general algorithms.
 
@@ -30,9 +30,9 @@ In the second row choose $C$ as a sufficiently large fixed constant to absorb th
 Use $t=\lfloor n/k\rfloor$ and $x=m/k$ in this proof. Assume $t>k$, $\ln n<Ck\ln(2k)$, and $x\ge t/\ln(2t)$, since smaller targets cost the first-output order. In particular $\ln x\asymp\ln(2t)$. Take $k$ sufficiently large below.
 
 A basic stream is a long unbranched row. Link two equal-rank trees by concatenating their first $h$ cells and leaving each untouched child on its own parent. Rank zero is one stream, and a tree of rank $i$ contains $2^i$ streams. In the desired forest the ranks are
-$$
- a-2,\ a-3,\ \ldots,\ 1,\ 0,\ 0 .
-$$
+```math
+a-2,\ a-3,\ \ldots,\ 1,\ 0,\ 0 .
+```
 The first tree is the linked version of a forest of half the size. Linking the remaining trees and advancing the first swaps the two halves and repeats the same operation inside one half. This gives a rotation visiting each stream once per period. The [rotation lemma](rotation_all.md) deals with the exact capacity, including a remainder, and with the size comparison when the number of roots exceeds capacity. For $r=2^{a-1}$ it gives $\Omega(ra)$ calls at an output cost $O(rk)$, in either of these configurations.
 
 * If $k=ah+b$ and $0\le b<h$, the first $h$ levels are exactly one query, with an auxiliary arm of $b$ visible cells when necessary. Its role moves among streams. The next first stem is prepared as part of the same reply. In particular the auxiliary never has to supply $b$ new cells on every call from one fixed row.
@@ -56,9 +56,9 @@ The two half trees use $\Theta(r)$ births and links. Every interval of the posto
 Suppose we do $J$ passes with the same $r$ and $r/(k\ln k)\to\infty$. In particular $r\ge k^2$ suffices. Summed over all completed collections, $\sum c=O(Jr/k)$ by the session count. For the last possibly incomplete collection in each pass add $O(J\ln k)$, also $O(Jr/k)$. The same estimate with an extra $O(\ln k)$ holds at any intermediate collection. The number of spine positions touched prematurely is $O(Jr)$. Retiring a block for lack of untouched positions costs at least $k/2-O(1)$ such positions. Counting reserved blocks as well, no more than $O(Jr/k)$ full blocks are spent. As long as $Jr$ is a sufficiently small fraction of $t$, the procedure cannot run out. To formalize this, apply the bounds through the first purported failure, allowing the full charge of the current collection. If any eligible block remains, navigation terminates because every call extracts a vertex or reduces the number of roots.
 
 For outputs, charge all $k^2$ vertices of a spent block, and all $k$ vertices of each prematurely touched row in other blocks. A block's initial leader and its private row need attention. If its second head has been touched, charge the first row to that same touch. If its second head has never been touched, no part of the first row can resolve before the leader. Once the leader resolves the second head is a root until first selected, as long as some other unfinished material remains outside its pristine subtree. In the first-failure argument take $Jr/t$ small enough to leave at least two spare eligible blocks. They cannot both lie in a single untouched private subtree. The one-block case below instead keeps a second branch explicitly. At most one such uncharged block can have an extracted leader at any time. Indeed the next extraction must select all old roots and thereby touch the previously exposed head. This uses the original single-parent relation of the untouched head. All other outputs are covered by the $O(k^2)$ exceptional vertices or the preceding charges. In particular the total through release is bounded by
-$$
- C_1(k^2+Jrk)
-$$
+```math
+C_1(k^2+Jrk)
+```
 for an absolute constant. This charges even very long idle searches without assuming that a query is productive for the assembly. It does not charge a whole row for every initial leader indiscriminately.
 
 ## Choosing scales
@@ -66,9 +66,9 @@ for an absolute constant. This charges even very long idle searches without assu
 There are two convenient cases. All constants in this paragraph are fixed before taking $k$ large.
 
 **When $x\ge k^5$.** Choose $A=1+\lfloor\log_2(x/H)\rfloor$ for a sufficiently large absolute $H$. If $A<k$, let $h=\lceil k/A\rceil$ and $a=\lfloor k/h\rfloor$. This gives $0\le k-ah<h$ and $A/2-1\le a\le A$. Otherwise put $a=1+(k-1)\lfloor(A-1)/(k-1)\rfloor$ and $h=1$. If $a=k$ use the first configuration with zero remainder. In either case
-$$
- a\asymp\ln(2t),\qquad k^2\le r=2^{a-1}\le x/H,
-$$
+```math
+a\asymp\ln(2t),\qquad k^2\le r=2^{a-1}\le x/H,
+```
 for large $k$. Also $h\le k/1000$. Use $J=\lfloor x/(Hr)\rfloor$. Then $x/(2H)\le Jr\le x/H$. Taking $H$ sufficiently large makes the block and output budgets fit strictly before $m$, since $x\le t+1$. The passes require at least $\Omega(Jra)=\Omega(x\ln(2t))$.
 
 **When $x<k^5$.** Here $t=O(k^5\ln k)$, by $t\le x\ln(2t)$. Hence $\ln t=\Theta(\ln k)$. We give two details that avoid rounding costs from small supplies.

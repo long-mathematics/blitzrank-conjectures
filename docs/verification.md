@@ -22,7 +22,7 @@ python3 code/verify_rotation.py
 python3 code/verify_transitive_rotation.py
 ```
 
-See the [uniform bounds](uniform_bounds.md), [square lower bound](square_lower.md), [large-$n$ analysis](large_n_lower.md), [transitive counterexample](../paper/uniform_counterexample.pdf) and [epoch analysis](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
+See the [uniform bounds](uniform_bounds.md), [square lower bound](square_lower.md), [large-$`n`$ analysis](large_n_lower.md), [transitive counterexample](../paper/uniform_counterexample.pdf) and [epoch analysis](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
 
 ## Transitive counterexample
 
@@ -66,7 +66,7 @@ For each such query it checks $r\ge D$ and $a+kr\ge\binom{k}{2}$, where $D$ is t
 
 ## Epoch bound
 
-`verify_epoch_extension.py` runs all 1,024 tournaments on five vertices for $k\in\{2,3,4\}$ and $m\in\{1,3,5\}$. It checks 9,216 runs and 21,184 local epoch transitions, exact top-one counts, pairwise acyclicity, and the stated numerical bound.
+`verify_epoch_extension.py` runs all 1,024 tournaments on five vertices for $`k\in\{2,3,4\}`$ and $`m\in\{1,3,5\}`$. It checks 9,216 runs and 21,184 local epoch transitions, exact top-one counts, pairwise acyclicity, and the stated numerical bound.
 
 The theorem's contraction count $M$ stops at the last prefinal output event. The verifier instead counts all contractions before the final query, which can include later contractions in the final epoch. This **safely overestimates** the theorem's $M$, whose coefficient is nonnegative. Thus the numerical bound check is a weaker valid inequality. The local epoch identities are checked directly. Output: [`results/epoch_bound.json`](../results/epoch_bound.json).
 

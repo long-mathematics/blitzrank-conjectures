@@ -36,14 +36,14 @@ Between the two operations, and during all their preparation, protected widths h
 
 In the first group only, after the $S$ of the last prospective pop the old stack $A$ and packet $C$ are both present. Instead of a pop, perform the preparations for the smaller deposit. For the moment the arms $X$ and $Y$ are inside $A$ and $C$, respectively. Preserve $A$ and $C$ by widths 2 and 3, respectively, in the preparation calls, with the last two ordinary arms tied at width 1. The short consecutive block is otherwise as above. The extra gap after it is supplied from a current filler assigned the width-1 ordinary side marker, just as in the ordinary stack procedure. A tied older auxiliary continuation at $A$ in the first call, if any, receives the same width 2. Since only a bounded number of preparation calls is needed, $U$ and $M$ suffice.
 
-In the last preparation call select $A$ exactly through its first fork instead, a width $U-O(1)$. Its endpoint now exposes both $X$ with its $\tau$ cells of padding and the other auxiliary path. As there is no deeper frame, that other path is an ordinary terminal row. Give both arms the width $2B$ in the smaller deposit. In that deposit take $C$ up to the point leaving precisely $\tau'$ cells before $Y$, choosing $\tau'\in\{\tau,\tau-1\}$ so that $k-3(\tau'+1)$ is even. This width is $M-\tau'-O(1)$ and distinct from all the others. If $\tau'=\tau-1$, send the first selected cell above $X$ to the resolved prefix as well. The auxiliary path is now a regular ordinary arm and is not needed as a donor.
+In the last preparation call select $A$ exactly through its first fork instead, a width $U-O(1)$. Its endpoint now exposes both $X$ with its $\tau$ cells of padding and the other auxiliary path. As there is no deeper frame, that other path is an ordinary terminal row. Give both arms the width $2B$ in the smaller deposit. In that deposit take $C$ up to the point leaving precisely $\tau'$ cells before $Y$, choosing $`\tau'\in\{\tau,\tau-1\}`$ so that $k-3(\tau'+1)$ is even. This width is $M-\tau'-O(1)$ and distinct from all the others. If $\tau'=\tau-1$, send the first selected cell above $X$ to the resolved prefix as well. The auxiliary path is now a regular ordinary arm and is not needed as a donor.
 
 In the response, following the ordinary and other side markers, put enough available terminal cells, then the selected part of $C$ through its endpoint, then the selected portion above $X$ that is being preserved. The new last arm $P$ is now a unary path ending in a fork with exactly $\tau'$ cells over each of $X$ and $Y$. Its length through the fork can be set to any value between $0.49k$ and $0.57k$ by choosing the number of deposited cells used. The next call uses the ordinary minimum width tied with the last ordinary side marker for this new final arm. Its other widths are fixed, in particular the waiting widths for the second set of terminal rows.
 
 In subsequent groups the protected fork already exists. At the smaller deposit place enough terminal cells before all the selected $P$ cells as the last arm. This extends its initial unary guard without changing the fork. As proved below, the length through its fork before replenishment is between $0.24k$ and $0.32k$. Thus we can again set the desired length. In all groups, choose this length so as to have $\lfloor0.56k\rfloor$ cells through its fork immediately before the larger deposit in a nonfinal group, or
-$$
- Z=\frac{k-3(\tau'+1)}{2}
-$$
+```math
+Z=\frac{k-3(\tau'+1)}{2}
+```
 in the last group. The intervening debits are predetermined and $O(B)=o(k)$. Each target is therefore attainable.
 
 ## Closing a nonfinal group
@@ -63,13 +63,13 @@ In a call reaching the first fork while clearing the waste, at most $(k-W)/3+3<0
 ## Opening the next group
 
 There are now two roots, $K$ with a remaining guard $J$ between $0.15k$ and $0.282k$, and a single marker over $P,G$. In the next call let $D$ count the levels reached, including the possible incomplete last level. We have
-$$
- J+2p+3\le D\le J+4B.
-$$
+```math
+J+2p+3\le D\le J+4B.
+```
 For the lower estimate the first $J+2p+3$ levels contain at most $3J+O(p^2)<k$ cells, since $p^2\le k/10^4$ and the compact comb starts after $J$. For the upper estimate all $0.88p$ available ordinary rows begin by depth $J+2p$, and the following $4B-2p-2$ levels on these rows alone exceed the capacity. Hence all rows in the opened bank and the next gate, if present, are hit. The selected cells of $G$ and $P$ have lengths $D+O(1)$. No branch beyond their guards is reached. For $P$ this follows since its length before the preceding release was $0.56k-O(B)$ and the selected cumulative loss including the release is
-$$
- y+J+O(B)=0.28k+O(0.01k)+O(B),
-$$
+```math
+y+J+O(B)=0.28k+O(0.01k)+O(B),
+```
 by $|x-y|\le3$ and $J+x\in[0.27k,0.282k]$. Thus the remaining $P$ guard is between $0.24k$ and $0.32k$. The same bounds justify the replenishment above. A possible first failure of any of the assumed unary lengths is ruled out by applying these level estimates up to that failure.
 
 Order the old connectors first. Give the opened rows their ordinary marker positions and the shorter $P$ and possible new $K$ their special marker positions. Place **all** selected $G$ vertices in order as the last arm, retaining its entire guard, and give it the minimum tied ordinary width at the next call. The opened bank supplies at least $k-3J-O(B)>0.14k$ interiors apart from $O(p)$ endpoint costs. The first call of this group can use a standard 32-filler profile without large debit and with future terminals assigned their known waiting widths. For its spacers one may choose the last $\lfloor p/2\rfloor$ members of the consecutive block among the ordinary rows with most selected interiors. Their total exceeds $0.05k$ since the bank has at most $1.12p$ rows. Thus the next required width below $0.03k$ is affordable. For this first profile reserve suitable terminal and filler rows outside the donor selection. The first call's other ordinary widths are again at least $\lceil B/4\rceil$, as needed before the twelve-call preparations. Only $O(B)$ cells were spent per opened row, leaving at least $0.70k$ for its use. The new $K$ guard has lost at most $4B$ cells in the activation. This proves the induction into the next group.

@@ -4,9 +4,9 @@ Christopher D. Long
 
 **Result.** For the induced-tournament scheduler in [Conjecture 63](https://arxiv.org/html/2602.05448v4#A11.SS3),
 
-$$
+```math
 \max_{G^*} Q(k^2,k,k^2;G^*)=\Theta(k\ln k).
-$$
+```
 
 The [uniform upper bound](uniform_bounds.md) supplies the upper half. This note gives the lower half, first when the capacity divides into equal groups and then for every sufficiently large capacity. This construction uses cycles. The separate [large-window construction](large_windows.md) achieves the same order using only total orders, and covers all targets when $\lfloor n/k\rfloor\le k$.
 
@@ -40,7 +40,7 @@ Linking a list of trees means concatenating their first $h$ vertices in the resp
 
 Write $F_0=(B_0)$ and $F_j=(B_{j-1},F_{j-1})$. Linking all of $F_j$ gives a $B_j$. Our target is the forest $F_{a-1}$ consisting of exactly $a$ roots and $r$ streams. Once in this state a query takes exactly $h$ vertices of each root. Respond by linking them in the displayed order. The first stem of length $h$ resolves, exposing the child forest of its old root, plus the linked suffix. The exposed children can be put in the order $F_{a-2}$, taking the continuation of the just-emitted stream last. The linked suffix is a $B_{a-2}$. Hence the state reproduces itself.
 
-To see the balance exactly, let a step at level $j$ take $F_j$ to the linked suffix followed by the old first root's child forest, each ordered as above. The labels of streams in a newly linked tree determine its child order, so that linking $F_i$ and then emitting its first stem exposes exactly the same subforest as a step on $F_i$. At level zero the sole stream advances by $h$. For $j\ge1$ regard $F_j$ as two halves, the first a linked $F_{j-1}$ and the second an ordinary $F_{j-1}$. A step swaps the halves, links the second half and converts the first into the result of its own level-$j-1$ step. Thus every $2^j$ steps emit one stem of length $h$ on each stream. This argument only uses the conceptual operations at lower levels. All actual queries have capacity $k$.
+To see the balance exactly, let a step at level $j$ take $F_j$ to the linked suffix followed by the old first root's child forest, each ordered as above. The labels of streams in a newly linked tree determine its child order, so that linking $F_i$ and then emitting its first stem exposes exactly the same subforest as a step on $F_i$. At level zero the sole stream advances by $h$. For $j\ge1$ regard $F_j$ as two halves, the first a linked $F_{j-1}$ and the second an ordinary $F_{j-1}$. A step swaps the halves, links the second half and converts the first into the result of its own level-$`j-1`$ step. Thus every $2^j$ steps emit one stem of length $h$ on each stream. This argument only uses the conceptual operations at lower levels. All actual queries have capacity $k$.
 
 If the streams start with at least $k/2$ vertices each, we get $r\lfloor a/4\rfloor$ further queries while all streams still have enough vertices. This is $\Omega(k\ln k)$. It remains to construct $F_{a-1}$.
 
@@ -185,10 +185,10 @@ Partition the $b$ arms into three groups as evenly as possible. An arm starts wi
 
 Now perform $a^2$ unary extension links on that payload. Each extension has just the current chain as principal input. One extra terminating row of length $h$ contributes its last $\lfloor h/2\rfloor$ cells immediately after the package padding and before the input stem. Its unused prefix goes into the first SCC. This increases the payload length by $\lfloor h/2\rfloor$. The selected $h$ cells of the old chain are preserved. After the later loss of $h$ vertices during collection, the resulting arm still has length at least
 
-$$
- 0.85k+h\lfloor a/3\rfloor +a^2\lfloor h/2\rfloor-h
+```math
+0.85k+h\lfloor a/3\rfloor +a^2\lfloor h/2\rfloor-h
  > r\lfloor a/4\rfloor+1.
-$$
+```
 
 The supply before an extension exposes just the payload by consuming its short padding, as for a repair. If a frame is present, keep it behind $R$ by rebuilding its short form alone from terminal tokens and the last queried cell of that frame. This preserves its children, including any already suspended outer frames. Use the short form throughout the consecutive extensions. In the supply before the final extension, give the frame its long form by a loan if it will be suspended when the completed arm is next handled. The short form is also used when a preceding supply stores a frame before an arm launch. Thus an arbitrary number of unary extensions can occur while the same stack remains stored. No further loan or repair is charged to the intermediate extensions.
 

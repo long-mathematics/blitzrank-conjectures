@@ -12,9 +12,9 @@ $$
 
 On **every tournament**,
 
-$$
+```math
 Q=O\left(r+\min\left\{m+\frac{mL}{k},\ \frac{rL}{t}\right\}\right).
-$$
+```
 
 On **every transitive tournament**,
 
@@ -34,9 +34,9 @@ Indeed, the queried set is an ancestor ideal by depth priority. No outside node 
 
 Exclude the last call, which costs one. Every remaining call selects exactly $k$ nodes, as querying the whole residual forest finishes the run. Let $D$ be the maximum selected depth. At least $D$ original vertices resolve in this call. For $D>0$ all roots are queried, and the first new block with an outside child has an old parent of that child at depth at least $D-1$. Its old ancestor path is contained in the resolved prefix through this block. Without an outside child everything resolves. Hence
 
-$$
+```math
 \sum D\le m-1,\qquad \#\{D\ge1\}\le m-1.
-$$
+```
 
 Mark exactly the original vertices resolved **before** the last call. There are fewer than $m$ marks. At any prior time each SCC is monochromatic, since components cannot split. An ancestor of a marked node is marked, and in any virtual chain the marks come first. An unmarked component is never removed during the interval studied.
 
@@ -56,9 +56,9 @@ $$
 
 because the old root subtrees are disjoint and the new size is the suffix sum. If $b$ such positions occur, their old sizes decrease by factors greater than two. The last of them exceeds twice the larger of $k/2$ and the minimum old root size, since at least $k/2$ roots follow. The $k$ smallest roots were selected, so the minimum root size after the virtual step is at least the maximum selected size. Consequently
 
-$$
+```math
 \mu=\ln\max\{k/2,\ \text{minimum root size}\}
-$$
+```
 
 increases by at least $b\ln 2$. When $b=0$ it still cannot decrease in the virtual step. Contractions cost at most $2d/k$ in this potential. The range has length at most $L$. Between successive output events all calls select only roots, except possibly the call ending the interval. If the latter also selects only roots, measure its increase before removing the output. There are at most $m$ such intervals. This bounds the sum of $b$ by $O(mL+n/k)$. Dividing the total charge by $f$ proves the root estimate.
 
@@ -68,11 +68,11 @@ For an active SCC $v$ write $W(v)$ for its subtree size in **original vertices**
 
 Fix $A\ge2$. For each of the first $f$ positions, $W'\ge k/2$. Call a position large if $W'\ge A W$. At a large position the potential per original vertex
 
-$$
+```math
 \phi(W)=\ln\max\{1,2AW/k\}
-$$
+```
 
-increases by at least $\ln A$. Indeed the new size is at least $A\max\{W,k/(2A)\}$. Freeze terms upon output. The total number of large positions is at most $n\ln(2Ar)/\ln A$.
+increases by at least $\ln A$. Indeed the new size is at least $`A\max\{W,k/(2A)\}`$. Freeze terms upon output. The total number of large positions is at most $n\ln(2Ar)/\ln A$.
 
 Every other position has $W>k/(2A)$. Group its old size into dyadic intervals $[x,2x)$ starting at $k/(2A)$. At a fixed old depth in one such bin the old subtrees are disjoint. The first of these nodes in the virtual chain acquires a subtree containing all those subtrees, but of mass less than $2Ax$. There are therefore fewer than $2A$ such positions per depth and bin. This is the key packing estimate.
 
@@ -96,7 +96,7 @@ In each other positive-depth call the first $f$ positions are marked. Use the pr
 The top-one count is always $\lceil(n-1)/(k-1)\rceil$. Thus the all-tournament estimate is sharp up to constants, for example, if $m\le nL^{-1}$ and $m\le n/k$, or if $m\le n/\sqrt r$. In the latter case $t\ge\ln(1+\sqrt r)$ suffices. For transitive inputs the $\Theta(n/k)$ regime includes every $m\le n/L$. For bounded $k$ the usual ordered-output counting lower bound together with top one also gives the matching order. Two companion arguments give additional matching results.
 
 * The [square construction](square_lower.md) gives $\Theta(k\ln k)$ for $n=m=k^2$ on arbitrary tournaments. In particular
-  $\max\{Q(n,k,m): n/k\le R\}=\Theta(R\ln(2R))$ for $R\ge 2$, with the maximum also taken over all inputs. The upper estimate follows from Theorem 1 and the lower estimate uses $k=\lfloor R\rfloor$. Thus the logarithm is necessary in any uniform bound expressed only in terms of $n/k$.
+  $`\max\{Q(n,k,m): n/k\le R\}=\Theta(R\ln(2R))`$ for $R\ge 2$, with the maximum also taken over all inputs. The upper estimate follows from Theorem 1 and the lower estimate uses $k=\lfloor R\rfloor$. Thus the logarithm is necessary in any uniform bound expressed only in terms of $n/k$.
 * The [smooth potential](smooth_energy.md) gives $\Theta((n+mL)/k)$ for both classes, simultaneously for all targets, when $\ln n\ge Ck\ln(2k)$ for a sufficiently large absolute constant $C$. The [squared-log potential](large_n_lower.md) gives a separate proof under a stronger size condition.
 
 The [large-window proof](large_windows.md) achieves the square lower bound on total orders and covers every target when $\lfloor n/k\rfloor\le k$. Combined with Theorem 1 this determines the [least fixed-capacity constant](conjecture_63.md#how-large-must-the-fixed-capacity-constant-be) on total orders up to absolute factors. The [three-parameter research proof](transitive_characterization.md) treats the remaining transitive triples. A gap remains for some partial targets on arbitrary tournaments.

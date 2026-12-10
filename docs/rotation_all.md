@@ -20,9 +20,9 @@ Use the following linear extension of this ideal. The notation $V[i:j]$ includes
 Every old edge on the selected set runs forward. The final $b$ selected cells of $X$ and their untouched continuation constitute the entire new last $B_0$ in the linked suffix. No requirement forces that last basic stream to contribute $h$ *selected* cells to the linking operation. The root before it needs only a child that is itself a long unary stream. This gives the exact rotation, with the new auxiliary tail coming from $Y$ and the last ordinary slot replaced by $X$.
 
 Let $W_t,X_t,Y_t$ denote the labels before step $t$, with $X_t$ measured by its untouched tail before selection. The update gives
-$$
+```math
 Y_{t+1}=W_t,\qquad X_{t+1}=Y_t.
-$$
+```
 The label $X_t$ is reinserted intact in the last ordinary slot of the link, and next becomes a winner in step $t+r-1$. Hence $W_{t+r+1}=W_t$. The period $r+1$ visits all $r+1$ labels once. To see this directly, the first $r-1$ winners come from the initial ordinary slots other than $Y_0$; the next two are $X_0$ and $Y_0$. No inserted label can be replaced again before its next scheduled win, since the last ordinary slot before a step is always the immediately preceding winner's continuation.
 
 In a period each label loses at most $2h$ original cells. Each occurrence as $Y$ removes $h$ cells from its stream. The selection of its $b$ auxiliary cells in the next step leaves them in its own reinserted chain, and costs nothing further. Each occurrence as $S$ displaces $h-b$ cells of its original prefix, and its immediate win removes only the remaining $b$ original cells. The $h-b$ cells borrowed from the former $Y$ were charged at borrowing. Other occurrences change no basic-stream length. More conservatively, any interval of $N$ steps costs any label at most $2h(2+\lceil N/r\rceil)$ original cells including both boundaries. Long streams of length at least $k/3$ therefore suffice for $r\lfloor a/16\rfloor$ rotations for sufficiently large $a$. Arbitrary extra descendants at their unvisited far ends are harmless.
@@ -47,7 +47,7 @@ Start in this prepared state, where there are exactly $k$ roots. The terminal qu
 The indicated merges are forced as sets. Every untouched outer root contains either a whole $B_b$ or $U$. Before the inner $F_b$ is fully merged, every one of its proper components has at most $s/2$ constituent streams since its ranks never exceed $b-1$. Thus it has at most $ks/2$ vertices. Every untouched outer root has strictly more than $ks/2$ by the bounds below. The inner roots follow their own rank order by the same factor-two argument. The congruence $b+1\equiv1\pmod{k-1}$ ensures that whenever the inner forest has more than one root it has at least $k$ of them, and the bottom-up linking argument applies. These regular calls do not resolve any root because the outer competitors are still present. The forest after all inner merges is exactly the next outer state.
 
 Over $R$ outer rotations, all virtual streams win once. Hence over $r\lfloor k/8\rfloor$ outer rotations each ordinary individual stream advances exactly $\lfloor k/8\rfloor$ times, and $U$ advances $s\lfloor k/8\rfloor$ times. Even partway through these rotations each ordinary size stays at least $5k/8$ and $U$ stays above $ks$. All needed continuations exist. The number of queries is exactly
-$$
- r\lfloor k/8\rfloor\,[1+(1-1/R)(d-1)]=\Omega(ra).
-$$
+```math
+r\lfloor k/8\rfloor\,[1+(1-1/R)(d-1)]=\Omega(ra).
+```
 The unary padding of $U$ uses $2ks$ vertices, just $2/R$ of $rk$. There are $(R-1)s$ ordinary streams. One may also start partway through the inner merges after an ordinary win. Another admissible start consists of $R-1$ already linked inner $B_b$ trees, a single $U$, and the prescribed top-level outer links. This construction allows completely arbitrary hidden debris behind a single long unary prefix without demanding any tie or size condition on that debris.
