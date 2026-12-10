@@ -35,15 +35,15 @@ The disproof is self-contained. It uses neither the sharper asymptotic character
 | Total orders, fixed $k$ | The least constant in $Q\le C_k\mathcal B$ grows as $\Theta(\ln k)$ | [Cost of uniformity](docs/conjecture_63.md) |
 | $n=m=k^2$ | $\Theta(k\ln k)$ on total orders and on arbitrary tournaments in the worst case | [Large windows](docs/large_windows.md) and [uniform upper bound](docs/uniform_bounds.md) |
 
-Thus even the fixed-$k$ result has a sharp dependence on $k$ for total orders. The square family already forces the logarithmic factor.
+Thus even the result for fixed $k$ has a sharp dependence on $k$ for total orders. The square family already forces the logarithmic factor.
 
 ## The three-parameter characterization
 
 Let $Q_{\rm tr}$ denote the maximum over total orders for each triple $2\le k\le n$, $1\le m\le n$. The [research proof](docs/transitive_characterization.md) gives
 
-$$
+```math
 \boxed{Q_{\rm tr}(n,k,m)=\Theta\!\left(\frac{n+m\ln(2n/k)}{k}\right).}
-$$
+```
 
 The constants are absolute. The maximizing permutation may depend on $m$. The two terms balance at $m=n/\ln(2n/k)$. Below this threshold the first output already costs the right order. Above it, the cost of extending the ordered prefix determines the bound.
 
@@ -53,9 +53,9 @@ The constants are absolute. The maximizing permutation may depend on $m$. The tw
 
 Write $r=n/k$, $L=\ln(2r)$ and $t=\ln(1+n/m)$. The [uniform upper bound](docs/uniform_bounds.md) gives
 
-$$
+```math
 Q_{\rm all}=O\!\left(r+\min\left\{m+\frac{mL}{k},\frac{rL}{t}\right\}\right).
-$$
+```
 
 Since $Q_{\rm all}\ge Q_{\rm tr}$, the transitive characterization supplies the lower bound $\Omega(r+mL/k)$. These estimates match for full sorting. **Does $Q_{\rm all}=O(r+mL/k)$ hold for every partial target?** Exact equality of the two worst-case counts at each triple is a separate, stronger question.
 
