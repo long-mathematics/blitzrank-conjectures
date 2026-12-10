@@ -9,11 +9,14 @@ from functools import lru_cache
 from itertools import combinations, product
 
 
-def possible_block(block, tested):
+def possible_block(block, tested, ancestors):
     """The order of block is an old linear extension. Bits record old tests."""
     size = len(block)
-    if size <= 2:
-        return size == 1
+    if size == 1:
+        return True
+    if size == 2:
+        u, v = block
+        return bool((ancestors[v] >> u & 1) and not (tested[u] >> v & 1))
     # All forward arcs are allowed. A nontrivial cut that cannot be crossed
     # backwards must be a prefix. A free pair permits either direction.
     frontier = 0
@@ -35,14 +38,14 @@ def outcomes(A, ancestors, tested, transitive):
         yield ()
         return
     mask = sum(1 << v for v in A)
-    lengths = (1,) if transitive else (1, *range(3, len(A) + 1))
+    lengths = (1,) if transitive else range(1, len(A) + 1)
     for length in lengths:
         for block in combinations(A, length):
             chosen = sum(1 << v for v in block)
             rest = mask ^ chosen
             if any(ancestors[v] & rest for v in block):
                 continue
-            if not possible_block(block, tested):
+            if not possible_block(block, tested, ancestors):
                 continue
             for tail in outcomes(tuple(v for v in A if rest >> v & 1),
                                  ancestors, tested, transitive):
@@ -118,7 +121,34 @@ def worst(n, k, transitive=False):
     return ans
 
 
+def check_pair_merge():
+    """A reversed edge between new representatives can close an old path."""
+    from general_scc_verifier import run
+    oracle = [1006, 1020, 888, 928, 1001, 192, 904, 260, 544, 160]
+    assert all((oracle[i] >> j & 1) + (oracle[j] >> i & 1) == 1
+               for i, j in combinations(range(10), 2))
+    count, trace = run(oracle, 4, 10, trace=True)
+    assert count == 6
+    old, new = [step['reach_before'] for step in trace[4:6]]
+    assert old[5] == old[6] == old[8] != old[9]
+    assert old[5] >> 9 & 1 and new[5] == new[9]
+    query = tuple(trace[4]['chosen'])
+    tested, ancestors = [0] * 10, [0] * 10
+    for step in trace[:4]:
+        for u, v in combinations(step['chosen'], 2):
+            tested[u] |= 1 << v
+            tested[v] |= 1 << u
+    for u in query:
+        ancestors[u] = sum(1 << v for v in query if v != u and old[v] >> u & 1)
+    assert query == (1, 5, 7, 9)
+    assert ((1,), (5, 9), (7,)) in outcomes(query, ancestors, tested, False)
+    assert not possible_block((1, 5), tested, ancestors)
+    assert not possible_block((5, 7), tested, ancestors)
+    print('Passed the n=10, k=4 two-component merge regression')
+
+
 def check():
+    check_pair_merge()
     from general_scc_verifier import run
     from itertools import permutations
     from general_scc_verifier import from_perm

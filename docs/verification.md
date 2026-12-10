@@ -19,6 +19,7 @@ python3 code/verify_pairwise_bounds.py --full
 python3 code/verify_shadow_entropy.py
 python3 code/exact_forest.py --check
 python3 code/verify_rotation.py
+python3 code/verify_transitive_rotation.py
 ```
 
 See the [uniform bounds](uniform_bounds.md), [square lower bound](square_lower.md), [large-$n$ analysis](large_n_lower.md), [transitive counterexample](../paper/uniform_counterexample.pdf) and [epoch analysis](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
@@ -126,8 +127,21 @@ python3 code/exact_forest.py --check
 python3 code/exact_forest.py 8 3
 python3 code/exact_forest.py 8 3 --transitive
 python3 code/verify_rotation.py
+python3 code/verify_transitive_rotation.py
 ```
 
 The [exact recurrence](uniform_bounds.md) uses ordered SCC partitions of the queried ideal and checks which pairs have already been compared. Its independent test compares all 140 target-specific worst cases for sizes two through six with direct enumeration, including both unrestricted tournaments and total orders. Each reported tuple is indexed by increasing target size, starting at one. Each coordinate may use its own worst input. The running time grows exponentially.
 
 The [square lower bound](square_lower.md) has a repeated operation that advances one stream and reproduces the same forest shape. The rotation check starts with that shape and runs two complete cycles for every combination of three to eight main roots, stem lengths 2, 3, 5 and three choices for the number of extra arms. It checks 4,536 queries. The same program checks 11,580 intervals of possible supply widths at twelve large capacities using integer arithmetic. These tests cover the resource inequalities and the repeating configuration. The full initialization from isolated vertices is justified by the written proof.
+
+
+## Audit of the three-parameter result
+
+The [proof map](transitive_characterization.md) separates three lower-bound arguments. The old square construction with contractions and the older logarithm-squared error estimate are independent companion results. The transitive proof uses the large-window argument, the smooth potential and the intermediate-range construction. The lower-bound witnesses are fixed total orders, potentially different for different stopping targets.
+
+* **Upper bounds.** The checks on the proof concern the ancestor-ideal invariant, accounting for the last call, the potential loss under contractions, disjoint subtrees at a fixed depth, and the transitive exclusion of vertices with many unmarked ancestors. No change to the asymptotic upper estimates was required.
+* **Exact recurrence.** The previous transition excluded every merger of two old components. A previously established path and an untested edge between the current representatives can create such a merger. The [ten-vertex witness](uniform_bounds.md) is replayed in the exact solver's check, alongside the 140 independently enumerated coordinates through six vertices. This affects the cyclic transition rule. No transitive query can make a merger.
+* **Preparation.** At a partial level a selected row head may have its spine parent still needed as a marker. The [collection proof](collection.md) keeps such heads after their parents. Its two guard lengths avoid cutting across the list of private markers. The output accounting treats the first row separately if the second head is still untouched. These are mathematical checks.
+* **Rotation.** The [transitive verifier](../code/verify_transitive_rotation.py) explicitly rewrites child lists, checks every query by depth and then subtree size and ID, checks every answer against ancestor order, deletes the resolved prefix and checks the winner sequence or counts. There are 27,204 queries in 180 cases covering every remainder for heights one through eight with four through eight roots. Another 13,104 queries cover twelve two-level cases, with three different heavy-stream positions in each parameter set. These small tests use extended stream lengths to exercise multiple periods. They start at the prescribed forests.
+
+The tests do not include an end-to-end simulation of the postorder assembly, navigation, collection and bank operations at the asymptotic parameter sizes. The claim of uniformity rests on the proofs. No formal proof assistant or independent external review is claimed.

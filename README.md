@@ -1,19 +1,25 @@
 # BlitzRank conjectures
 
-**The worst-case query count for $n=m=k^2$ is $\Theta(k\ln k)$ over all tournaments.** The proposed scale in Conjecture 63 is $3(k+1)$. The uniform version already fails on transitive inputs, where a separate construction forces $\Omega(k\sqrt{\ln k})$ queries.
+For a fixed underlying ranking, the [three-parameter proof](docs/transitive_characterization.md) gives the worst-case order of the BlitzRank† scheduler as
 
-The scheduler admits a sharp bound in terms of $r=n/k$ alone. Write $L=\ln(2r)$ and $t=\ln(1+n/m)$. With absolute implied constants the more detailed estimates are
+$$
+Q_{\rm tr}(n,k,m)=\Theta\!\left(\frac{n+m\ln(2n/k)}{k}\right).
+$$
 
-| Input class | Upper bound |
+This is a research proof pending independent verification. The constants are uniform in all three parameters. The input can depend on the requested prefix length. The case $n=m=k^2$ alone gives $\Theta(k\ln k)$, while Conjecture 63 proposes the scale $3(k+1)$. The [shorter square argument](docs/large_windows.md) works for all targets whenever $\lfloor n/k\rfloor\le k$. The earlier [counterexample](paper/uniform_counterexample.pdf) gives one order for all targets and has a simpler construction.
+
+Write $r=n/k$, $L=\ln(2r)$ and $t=\ln(1+n/m)$. The corresponding bounds for the full-ranking or induced-tournament model are
+
+| Input class | Worst-case queries |
 |---|---|
-| Every tournament | $O(r+\min\{m+mL/k,\ rL/t\})$ |
-| Transitive tournaments | $O(r+mL/k)$ |
+| Transitive tournaments | $\Theta(r+mL/k)$ |
+| Arbitrary tournaments | Between $\Omega(r+mL/k)$ and $O(r+\min\{m+mL/k,\ rL/t\})$ |
 
-The bound $O(rL)$ holds uniformly and is attained in order on the square diagonal. The exact finite recurrence computes the worst case for each triple. A matching asymptotic expression retaining the dependence on all three parameters is open.
+The exact order for arbitrary tournaments remains open in the gap between those bounds. The envelope depending only on $r$ is $\Theta(r\ln(2r))$ in both classes. The finite recurrence computes target-specific maxima for small triples. Its two-component transition was corrected after finding a ten-item witness.
 
-[Uniform estimates and exact recurrence](docs/uniform_bounds.md) · [Square lower bound](docs/square_lower.md) · [Large-$n$ transitive lower bound](docs/large_n_lower.md) · [Transitive counterexample (PDF)](paper/uniform_counterexample.pdf) · [Model](docs/model.md) · [Verification](docs/verification.md)
+[Three-parameter proof](docs/transitive_characterization.md) · [Uniform upper bounds and corrected recurrence](docs/uniform_bounds.md) · [Large windows](docs/large_windows.md) · [Large inputs](docs/smooth_energy.md) · [Model](docs/model.md) · [Verification and audit](docs/verification.md)
 
-The proof notes present research arguments. The finite checks cover small instances and the repeating part of the square construction. The large preparation argument is mathematical and has no end-to-end computational verification.
+The computational checks include small exact instances, explicit counterexamples and the repeated rotations. They do not implement the full asymptotic initialization or independently certify the mathematical proof.
 
 ## Problem and status
 
@@ -32,8 +38,8 @@ $$
 | One constant valid for all $n,k,m$ | **False**, even for transitive tournaments and even along some sequences with $m=o(n)$ |
 | Sharp uniform bound in $r=n/k$ alone | $\Theta(r\ln(2r))$ as a worst-case envelope over all tournaments |
 | Square diagonal, all tournaments | $\Theta(k\ln k)$ |
-| Square diagonal, transitive inputs | Between $\Omega(k\sqrt{\ln k})$ and $O(k\ln k)$ |
-| All targets when $\ln n\ge C k\ln^2(100k(1+\ln n))$ for sufficiently large $C$ | $\Theta((n+m\ln n)/k)$ in both models |
+| Square diagonal, transitive inputs | $\Theta(k\ln k)$ by the [large-window construction](docs/large_windows.md) |
+| All targets when $\ln n\ge C k\ln(2k)$ for sufficiently large $C$ | $\Theta((n+m\ln n)/k)$ in both models |
 | Exact top-one count on every tournament | Proved: $\lceil(n-1)/(k-1)\rceil$ |
 | Pairwise queries, arbitrary tournaments | Proved explicit bound below; every transcript has a transitive completion |
 | Exact pairwise worst-case count for $m\le2$ | Proved and optimal |
@@ -44,7 +50,7 @@ $$
 
 The proofs concern the paper's SCC-count scheduler. The released implementation uses a different reach-count convention on cyclic inputs; [model.md](docs/model.md) describes that distinction.
 
-## The counterexample
+## A simpler simultaneous counterexample
 
 For $n=rk$ with $r,k\ge2$, a single total order $\pi$ works for every stopping target $m$. With $\ln_+ x=\max(0,\ln x)$, [Theorem 1](paper/uniform_counterexample.pdf) gives
 
@@ -153,12 +159,13 @@ The verification scripts require Python 3.10 or later and use only the standard 
 make verify
 ```
 
-The exact recurrence and square rotation checks print their counts. The other six checks write reports in `results/`.
+The exact recurrence and both rotation checks print their counts. The other six checks write reports in `results/`.
 
 | Check | Scope |
 |---|---|
 | Exact recurrence | 140 coordinatewise maxima against independent exhaustive enumeration through $n=6$ in both models |
 | Square rotation | 4,536 transitions in 54 tests and 11,580 intervals of supply widths at 12 large capacities |
+| Transitive rotations | 27,204 queries in 180 remainder cases and 13,104 in 12 two-level cases |
 | Uniform counterexample | All 59,115 targets on 276 inputs, including independent full replay on 272 inputs |
 | Fixed transitive certificates | Five inputs, up to $n=4096$; complete query/response agreement between independent engines |
 | Complementary depth bound | 33,416 inputs and 96,633 nonfinal full queries |

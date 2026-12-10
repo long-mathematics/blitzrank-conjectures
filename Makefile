@@ -12,6 +12,7 @@ verify:
 	$(PYTHON) code/verify_shadow_entropy.py
 	$(PYTHON) code/exact_forest.py --check
 	$(PYTHON) code/verify_rotation.py
+	$(PYTHON) code/verify_transitive_rotation.py
 
 paper:
 	cd paper && $(TECTONIC) uniform_counterexample.tex

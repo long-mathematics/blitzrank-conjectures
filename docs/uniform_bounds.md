@@ -22,7 +22,7 @@ $$
 Q=O\left(r+\frac{mL}{k}\right).
 $$
 
-All constants are absolute. The full sorting bound is $O(r\ln(2r))$. In particular it gives $O(k\ln k)$ when $n=m=k^2$. The [square construction](square_lower.md) matches this on arbitrary tournaments. The [transitive lower bound](../paper/uniform_counterexample.pdf) on this diagonal is $\Omega(k\sqrt{\ln k})$.
+All constants are absolute. The full sorting bound is $O(r\ln(2r))$. In particular it gives $O(k\ln k)$ when $n=m=k^2$. The [square construction](square_lower.md) matches this on arbitrary tournaments. The [large-window proof](large_windows.md) matches this on transitive inputs as well.
 
 These estimates apply to the SCC-count scheduler. The exact recurrence below assumes the least vertex ID is the representative and the component tie-breaker. The asymptotic estimates allow arbitrary tie-breaking at equal keys.
 
@@ -99,7 +99,7 @@ The top-one count is always $\lceil(n-1)/(k-1)\rceil$. Thus the all-tournament e
   $\max\{Q(n,k,m): n/k\le R\}=\Theta(R\ln(2R))$ for $R\ge 2$, with the maximum also taken over all inputs. The upper estimate follows from Theorem 1 and the lower estimate uses $k=\lfloor R\rfloor$. Thus the logarithm is necessary in any uniform bound expressed only in terms of $n/k$.
 * The [large-$n$ lower bound](large_n_lower.md) gives $\Theta((n+mL)/k)$ for both classes, simultaneously for all targets, when $\ln n\ge Ck\ln^2(100k(1+\ln n))$ for a sufficiently large absolute constant $C$.
 
-These results leave open a matching asymptotic expression at every triple. For instance, the sharper transitive upper estimate and the all-tournament square lower estimate do not together settle the transitive square case.
+The [three-parameter proof](transitive_characterization.md) supplies the transitive lower bound for all triples. A gap remains for some partial targets on arbitrary tournaments.
 
 ## Theorem 2. An exact, finite worst-case recurrence
 
@@ -108,7 +108,7 @@ Store the residual forest, the original sizes of its components, their represent
 Normalize by removing resolved roots. Let $F(S,j)$ be the maximum number of further calls needed for $j$ additional original outputs from this normalized state. Set $F(S,j)=0$ for $j\le0$. Otherwise select the scheduler's ideal and range over all ordered partitions $P$ of it that satisfy the following tests.
 
 1. Every old ancestor is in the same or an earlier block than each selected descendant.
-2. Singletons are allowed. Blocks of size two are impossible.
+2. Singletons are allowed. A block of two old components is allowed precisely when one already reaches the other and their current representatives have never been queried together.
 3. In a block of size at least three, take any old linear extension of the block. Every nonempty proper prefix must have a directly untested pair crossing to its complement within that block.
 
 Write $S_P$ for the new normalized forest after this rewrite, and $w_P$ for the original weight just removed. Record that all surviving queried representatives have been directly compared to each other. Discard all bits incident to representatives that cease to be active, and retain the others. Then
@@ -119,7 +119,9 @@ $$
 
 The initial state consists of $n$ isolated unit vertices and no tests. Restrict to singleton blocks to get the exact transitive worst case. A state with at least two roots and at most $k$ nodes has value one for every positive feasible target.
 
-**Why the block test is exact.** Include all allowed directions of direct edges on the block. Previously tested pairs have only their old direction, and free pairs initially have both. All forward directions along the chosen extension are present. Consequently the allowed digraph is strongly connected exactly when every proper prefix admits a backward arc. Old paths impose no extra obstruction. The ideal contains every intermediate old SCC on such a path, and if the endpoints lie in the same block all intermediates do too. Old paths run forward in the extension.
+**Why the block test is exact.** For two old components, the one new edge cannot supply both directions. If a forward path already exists and the representative pair is free, orient it backwards. This merges the two components even though a tournament on two vertices cannot have a cycle. The ordered partition test forces any intermediate components of an old path to belong to the same block.
+
+For a block of at least three components, include all allowed directions of direct edges on the block. Previously tested pairs have only their old direction, and free pairs initially have both. All forward directions along the chosen extension are present. Consequently the allowed digraph is strongly connected exactly when every proper prefix admits a backward arc. Old paths impose no extra obstruction. The ideal contains every intermediate old SCC on such a path, and if the endpoints lie in the same block all intermediates do too. Old paths run forward in the extension.
 
 In a strongly connected allowed digraph of this form one can orient the free pairs one at a time while retaining strong connectivity. Given a free pair $x,y$, delete **both** arcs of this pair temporarily. If there is no directed detour in either direction, the set reachable from $x$ and the set reachable from $y$ in the remaining digraph are disjoint. Indeed, a common reachable vertex has a path in the original digraph to the first of $x,y$ that it encounters, giving a detour. Strong connectivity implies that these two reachable sets cover the block, by considering the last visit to $x$ or $y$ on a path. No other arc can join the two sets by reachability. This would make $xy$ a bridge in the undirected complete graph, which is impossible for a block of size at least three. Thus a detour exists and one orientation can be discarded. Iterate. Cross-block pairs can all be oriented forward, which respects every previously tested edge.
 
@@ -134,3 +136,9 @@ python3 code/exact_forest.py 8 3 --transitive
 ```
 
 For $n=8,k=3$, both worst-case curves, indexed by $m=1,\ldots,8$, are $(4,5,6,7,8,9,9,9)$. The independent test compares both models to direct enumeration of all tournaments and permutations for every $n=2,\dots,6$, $k=2,\dots,n$, and $m=1,\dots,n$ (140 coordinate checks).
+
+
+### Regression for a change of representative
+
+For $n=10,k=4$, take the tournament with outgoing bit masks
+$(1006,1020,888,928,1001,192,904,260,544,160)$ on vertices numbered from zero. In call three we learn $8\to 9$. In call four, $5,6,8$ merge with representative 5. In call five, the query on $1,5,7,9$ reveals $9\to5$ and the middle block consists of the two old components represented by 5 and 9. They merge via the old path through 8. The [regression test](../code/exact_forest.py) replays the fixed tournament by explicit reachability and checks that the recurrence accepts this outcome.
