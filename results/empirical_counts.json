@@ -1,0 +1,156 @@
+{
+  "status": "Uniform Conjecture 63 remains unresolved. Finite ratios do not disprove a big-O statement.",
+  "source": "https://arxiv.org/html/2602.05448v4",
+  "adversary": "Every response is a valid linear extension, so a fixed transitive total-order completion reproduces the run.",
+  "heavy_first_square": [
+    {
+      "n": 256,
+      "k": 16,
+      "m": 256,
+      "queries": 72,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 51,
+      "ratio": 1.411764705882353,
+      "verification": "Fixed total-order input certificate: every query and response independently replayed by bitset closure and uncompressed forest; compressed simulator trace agrees."
+    },
+    {
+      "n": 1024,
+      "k": 32,
+      "m": 1024,
+      "queries": 155,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 99,
+      "ratio": 1.5656565656565657,
+      "verification": "Fixed total-order input certificate: every query and response independently replayed by bitset closure and uncompressed forest; compressed simulator trace agrees."
+    },
+    {
+      "n": 4096,
+      "k": 64,
+      "m": 4096,
+      "queries": 331,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 195,
+      "ratio": 1.6974358974358974,
+      "verification": "Fixed total-order input certificate: every query and response independently replayed by bitset closure and uncompressed forest; compressed simulator trace agrees."
+    },
+    {
+      "n": 16384,
+      "k": 128,
+      "m": 16384,
+      "queries": 693,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 387,
+      "ratio": 1.7906976744186047,
+      "verification": "Query-count agreement between uncompressed C++ forest and compressed Python forest; no independent bitset full-trace replay at this size."
+    },
+    {
+      "n": 65536,
+      "k": 256,
+      "m": 65536,
+      "queries": 1458,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 771,
+      "ratio": 1.8910505836575875,
+      "verification": "Query-count agreement between uncompressed C++ forest and compressed Python forest; no independent bitset full-trace replay at this size."
+    },
+    {
+      "n": 262144,
+      "k": 512,
+      "m": 262144,
+      "queries": 3090,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 1539,
+      "ratio": 2.007797270955166,
+      "verification": "Query-count agreement between uncompressed C++ forest and compressed Python forest; no independent bitset full-trace replay at this size."
+    },
+    {
+      "n": 1048576,
+      "k": 1024,
+      "m": 1048576,
+      "queries": 6534,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 3075,
+      "ratio": 2.124878048780488,
+      "verification": "Query-count agreement between uncompressed C++ forest and compressed Python forest; no independent bitset full-trace replay at this size."
+    },
+    {
+      "n": 4194304,
+      "k": 2048,
+      "m": 4194304,
+      "queries": 13700,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 6147,
+      "ratio": 2.2287294615259476,
+      "verification": "Compressed Python forest simulation only at this size; correctness of engine independently checked at smaller sizes."
+    },
+    {
+      "n": 16777216,
+      "k": 4096,
+      "m": 16777216,
+      "queries": 28678,
+      "method": "Consistent heavy-first adversary: decreasing OLD subtree size then fixed ID.",
+      "conjectured_expression": 12291,
+      "ratio": 2.3332519729883656,
+      "verification": "Compressed Python forest simulation only at this size; correctness of engine independently checked at smaller sizes."
+    }
+  ],
+  "explicit_block_family": [
+    {
+      "c": 32,
+      "n": 32768,
+      "k": 1024,
+      "m": 32768,
+      "queries": 120,
+      "rank_formula": "For ID u=r*k+j: rank(u)=floor(j/c)*k+r*c+(j mod c)",
+      "verification": "Uncompressed C++ forest simulation; no independent bitset full-trace replay at this size."
+    },
+    {
+      "c": 64,
+      "n": 262144,
+      "k": 4096,
+      "m": 262144,
+      "queries": 254,
+      "rank_formula": "For ID u=r*k+j: rank(u)=floor(j/c)*k+r*c+(j mod c)",
+      "verification": "Uncompressed C++ forest simulation; no independent bitset full-trace replay at this size."
+    },
+    {
+      "c": 128,
+      "n": 2097152,
+      "k": 16384,
+      "m": 2097152,
+      "queries": 536,
+      "rank_formula": "For ID u=r*k+j: rank(u)=floor(j/c)*k+r*c+(j mod c)",
+      "verification": "Uncompressed C++ forest simulation; no independent bitset full-trace replay at this size."
+    }
+  ],
+  "heavy_first_cube": [
+    {
+      "n": 512,
+      "k": 8,
+      "m": 512,
+      "queries": 478,
+      "verification": "Uncompressed C++ forest simulation."
+    },
+    {
+      "n": 4096,
+      "k": 16,
+      "m": 4096,
+      "queries": 1967,
+      "verification": "Uncompressed C++ forest simulation."
+    },
+    {
+      "n": 32768,
+      "k": 32,
+      "m": 32768,
+      "queries": 8024,
+      "verification": "Uncompressed C++ forest simulation."
+    },
+    {
+      "n": 262144,
+      "k": 64,
+      "m": 262144,
+      "queries": 33026,
+      "verification": "Uncompressed C++ forest simulation."
+    }
+  ]
+}

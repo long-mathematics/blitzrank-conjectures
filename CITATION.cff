@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use its proofs, code, or certificates."
+title: "BlitzRank conjectures: epoch accounting and query bounds"
+type: software
+authors:
+  - family-names: Long
+    given-names: Christopher D.
+repository-code: "https://github.com/long-mathematics/blitzrank-conjectures"
+url: "https://github.com/long-mathematics/blitzrank-conjectures"
+license: MIT
+date-released: 2026-12-10
+keywords:
+  - BlitzRank
+  - query complexity
+  - tournament graphs
+  - selection algorithms
+  - information theory
+  - combinatorics

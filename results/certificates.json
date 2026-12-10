@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "file": "heavy_first_n1024_k32.json",
+      "n": 1024,
+      "k": 32,
+      "m": 1024,
+      "queries": 155,
+      "conjecture_scale": 99.0,
+      "ratio": 1.5656565656565657,
+      "full_query_and_response_trace_agreement": true
+    },
+    {
+      "file": "heavy_first_n256_k16.json",
+      "n": 256,
+      "k": 16,
+      "m": 256,
+      "queries": 72,
+      "conjecture_scale": 51.0,
+      "ratio": 1.411764705882353,
+      "full_query_and_response_trace_agreement": true
+    },
+    {
+      "file": "heavy_first_n4096_k64.json",
+      "n": 4096,
+      "k": 64,
+      "m": 4096,
+      "queries": 331,
+      "conjecture_scale": 195.0,
+      "ratio": 1.6974358974358974,
+      "full_query_and_response_trace_agreement": true
+    },
+    {
+      "file": "heavy_first_n800_k10.json",
+      "n": 800,
+      "k": 10,
+      "m": 800,
+      "queries": 566,
+      "conjecture_scale": 346.50765551184026,
+      "ratio": 1.6334415444990353,
+      "full_query_and_response_trace_agreement": true
+    },
+    {
+      "file": "searched_n100_k10.json",
+      "n": 100,
+      "k": 10,
+      "m": 100,
+      "queries": 43,
+      "conjecture_scale": 33.0,
+      "ratio": 1.303030303030303,
+      "full_query_and_response_trace_agreement": true
+    }
+  ]
+}

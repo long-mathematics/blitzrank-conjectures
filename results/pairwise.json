@@ -1,0 +1,274 @@
+{
+  "status": "passed",
+  "model": "k=2; roots ordered by subtree node count then fixed vertex ID",
+  "proved_bound": "Q <= n-m + (m-1)*(1+ln(2)/ln(3/2))*log2(n)",
+  "growth_constant": 2.709511291351455,
+  "exact_top_one": "Q(n,2,1)=n-1 on every input",
+  "exact_top_two_worst_case": "max Q(n,2,2)=n-2+ceil(log2(n))",
+  "conjecture": {
+    "expression": "H(n,m)=n-m+sum_{j=n-m+2}^n ceil(log2(j))",
+    "claim": "the exact worst-case query count of the specified scheduler is H(n,m)",
+    "status": "unproved in general; finite verification only",
+    "attribution": "Kislitsyn ordered-top-m tree-selection bound; distinct from Hadian-Sobel kth-selection bound"
+  },
+  "exhaustive": {
+    "maximum_n": 8,
+    "inputs": 46232,
+    "results": [
+      {
+        "n": 2,
+        "permutations": 2,
+        "maximum_curve": [
+          1,
+          1
+        ],
+        "conjectured_curve": [
+          1,
+          1
+        ],
+        "equal": true
+      },
+      {
+        "n": 3,
+        "permutations": 6,
+        "maximum_curve": [
+          2,
+          3,
+          3
+        ],
+        "conjectured_curve": [
+          2,
+          3,
+          3
+        ],
+        "equal": true
+      },
+      {
+        "n": 4,
+        "permutations": 24,
+        "maximum_curve": [
+          3,
+          4,
+          5,
+          5
+        ],
+        "conjectured_curve": [
+          3,
+          4,
+          5,
+          5
+        ],
+        "equal": true
+      },
+      {
+        "n": 5,
+        "permutations": 120,
+        "maximum_curve": [
+          4,
+          6,
+          7,
+          8,
+          8
+        ],
+        "conjectured_curve": [
+          4,
+          6,
+          7,
+          8,
+          8
+        ],
+        "equal": true
+      },
+      {
+        "n": 6,
+        "permutations": 720,
+        "maximum_curve": [
+          5,
+          7,
+          9,
+          10,
+          11,
+          11
+        ],
+        "conjectured_curve": [
+          5,
+          7,
+          9,
+          10,
+          11,
+          11
+        ],
+        "equal": true
+      },
+      {
+        "n": 7,
+        "permutations": 5040,
+        "maximum_curve": [
+          6,
+          8,
+          10,
+          12,
+          13,
+          14,
+          14
+        ],
+        "conjectured_curve": [
+          6,
+          8,
+          10,
+          12,
+          13,
+          14,
+          14
+        ],
+        "equal": true
+      },
+      {
+        "n": 8,
+        "permutations": 40320,
+        "maximum_curve": [
+          7,
+          9,
+          11,
+          13,
+          15,
+          16,
+          17,
+          17
+        ],
+        "conjectured_curve": [
+          7,
+          9,
+          11,
+          13,
+          15,
+          16,
+          17,
+          17
+        ],
+        "equal": true
+      }
+    ]
+  },
+  "heavy_first": {
+    "maximum_n": 1000,
+    "inputs": 999,
+    "target_counts_checked": 500499,
+    "fixed_input_full_trace_replay": true,
+    "sample_results": [
+      {
+        "n": 2,
+        "top_one": 1,
+        "top_two": 1,
+        "full_sort": 1,
+        "conjectured_full_sort": 1,
+        "trace_sha256": "87d82d155685fda42f606911efa50ac195bef4be188fcd1ecdb773d60e88ae5f"
+      },
+      {
+        "n": 3,
+        "top_one": 2,
+        "top_two": 3,
+        "full_sort": 3,
+        "conjectured_full_sort": 3,
+        "trace_sha256": "0f574531b80bff7ba5d3e31480eba0869c32dbb61ac0c29aae380cdc8e1bde11"
+      },
+      {
+        "n": 4,
+        "top_one": 3,
+        "top_two": 4,
+        "full_sort": 5,
+        "conjectured_full_sort": 5,
+        "trace_sha256": "dac88f505c413e837cc800e66e3b725b3a90b56f21731128c702f56b6decc726"
+      },
+      {
+        "n": 5,
+        "top_one": 4,
+        "top_two": 6,
+        "full_sort": 8,
+        "conjectured_full_sort": 8,
+        "trace_sha256": "cc995f465294adb222a41f625d43c85cae1d4288fab48e415a20a84f304f1a31"
+      },
+      {
+        "n": 8,
+        "top_one": 7,
+        "top_two": 9,
+        "full_sort": 17,
+        "conjectured_full_sort": 17,
+        "trace_sha256": "3ff8a2e0d4be887bc6e526a8fb7c67c392125b35d84b62698be3672fd509fbd4"
+      },
+      {
+        "n": 16,
+        "top_one": 15,
+        "top_two": 18,
+        "full_sort": 49,
+        "conjectured_full_sort": 49,
+        "trace_sha256": "98d93cc9726c2ecaac879cea9a6bf237fe215d5dbbf0cc9e6c8e562b4d5b2dcd"
+      },
+      {
+        "n": 32,
+        "top_one": 31,
+        "top_two": 35,
+        "full_sort": 129,
+        "conjectured_full_sort": 129,
+        "trace_sha256": "c966f1de9c6f3b52ad03eaf4aaec51d57ca691696906b53adfd96fb9438d8f3e"
+      },
+      {
+        "n": 64,
+        "top_one": 63,
+        "top_two": 68,
+        "full_sort": 321,
+        "conjectured_full_sort": 321,
+        "trace_sha256": "76cc5da30cef8c1398d461c5e70b5041b20ea9fb25a2a58fe95cf5fe654e68bb"
+      },
+      {
+        "n": 100,
+        "top_one": 99,
+        "top_two": 105,
+        "full_sort": 573,
+        "conjectured_full_sort": 573,
+        "trace_sha256": "0ef2eb26573b428312991752b94dd602aab1f861cfdeaff8ff212491f75e09c0"
+      },
+      {
+        "n": 128,
+        "top_one": 127,
+        "top_two": 133,
+        "full_sort": 769,
+        "conjectured_full_sort": 769,
+        "trace_sha256": "7c6caf1a8715db97ed41eea9faadeca4e6e6c457707e20e00a8aefdfd41bc8c8"
+      },
+      {
+        "n": 256,
+        "top_one": 255,
+        "top_two": 262,
+        "full_sort": 1793,
+        "conjectured_full_sort": 1793,
+        "trace_sha256": "e5abc0c94ba23081c4ba4eb4daa98d559d5f1b0c0af12a00230eb9c06bbe8904"
+      },
+      {
+        "n": 300,
+        "top_one": 299,
+        "top_two": 307,
+        "full_sort": 2189,
+        "conjectured_full_sort": 2189,
+        "trace_sha256": "d8c5d3aaaab74d795d045dd7ed0ace13d5d35f85dfd4a45343a67311010bdd0e"
+      },
+      {
+        "n": 512,
+        "top_one": 511,
+        "top_two": 519,
+        "full_sort": 4097,
+        "conjectured_full_sort": 4097,
+        "trace_sha256": "5d32da9236d1196830c50344f5b27c875065e18c93fb9fe2f89bd7a0b642f12f"
+      },
+      {
+        "n": 1000,
+        "top_one": 999,
+        "top_two": 1008,
+        "full_sort": 8977,
+        "conjectured_full_sort": 8977,
+        "trace_sha256": "0f5be47ebab60e1349201a76609a384ee74585e1727c66ac8ab9470f76ca0c1f"
+      }
+    ]
+  },
+  "seconds": 8.90631933399709
+}

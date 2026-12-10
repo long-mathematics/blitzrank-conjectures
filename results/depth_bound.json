@@ -1,0 +1,12 @@
+{
+  "instances": 33416,
+  "nonfinal_queries_checked": 96633,
+  "exhaustive": "all 32768 tournaments on n=6,k=3,m=6",
+  "random": "8 random tournaments for each n in [3,4,5,7,8,12,20,30], k=2..n",
+  "checks": [
+    "r>=D",
+    "a+k*r>=binomial(k,2)"
+  ],
+  "passed": true,
+  "seconds": 5.933858871459961
+}

@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\BR}{\mathrm{BlitzRank}^{\dagger}}
+\newcommand{\B}{\mathcal B}
+\title{Epoch Accounting and Query Bounds for BlitzRank}
+\author{Christopher D. Long}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the exact scheduler in Conjecture 63 of the BlitzRank paper (arXiv:2602.05448v4). A rooted-forest representation, exact epoch counting, and a marked-component contraction potential give the absolute-constant bound
+\[
+Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right)
+\]
+on arbitrary tournaments. Thus the conjecture holds for every fixed target size $m$, uniformly over query sizes $k$, as well as for every fixed $k$. We also give a complementary bound for large queries and verify finite instances exceeding a universal factor $1.25$ relative to the paper's empirical reference curve. The version with one constant independent of both $k$ and $m$ remains unresolved.
+\end{abstract}
+
+\section{Question and status}
+There are $n$ vertices, queries contain at most $k$ vertices, and the target is a valid ordered top-$m$ output. We assume $n\ge2$, $2\le k\le n$, and $1\le m\le n$. An edge is directed from the preferred vertex to the other vertex. In a nontransitive tournament, ranking is by reachability tiers, with ties within a strongly connected component (SCC).
+
+Write $Q(n,k,m;G^*)$ for the number of calls made by the specified scheduler on the hidden tournament $G^*$. The conjectured scale is
+\begin{equation}\label{eq:scale}
+\B(n,k,m)=\frac{n-1}{k-1}+\frac{m-1}{k-1}\log_k m.
+\end{equation}
+The published conjecture asserts $Q=O(\B)$ over all tournaments. We distinguish an absolute implied constant, independent of all three parameters, from a constant allowed to depend on a fixed $k$.
+
+\paragraph{Status of this note.}
+The fixed-$k$ statement and the fixed-$m$ statement uniformly over $k$ are proved below for all tournaments. The statement with one constant independent of both $k$ and $m$ remains unresolved here. No finite ratio $Q/\B$, however large, disproves a big-$O$ claim with an unspecified absolute constant.
+
+The scheduler chooses unresolved SCCs lexicographically by the number of predecessor SCCs, then the number of descendant SCCs, then its fixed ID rule. It queries one representative from each of the first $k$ such SCCs, or all of them if fewer remain. A vertex is resolved when it is comparable by reachability with every other vertex. It stops when the $m$ vertices of least discovered in-reach are resolved. These are the rules of Algorithm 1 and Conjecture 63 in \cite{blitzrank}; our analysis does not replace this scheduler by a different algorithm.
+
+\section{The forest representation}
+\begin{lemma}[Weighted forest invariant]\label{lem:forest}
+The reachability order on the SCCs of the revealed graph is the ancestor order of a rooted forest. Give each forest node weight equal to the number of original vertices in that SCC. Resolved vertices form exactly the possible common initial unary trunk, including its last branching node. Its nodes can be removed conceptually without affecting subsequent query choices. After these removals, every nonterminal forest has at least two roots.
+\end{lemma}
+\begin{proof}
+Initially the graph has no edges, so the forest consists of singleton roots. In a forest, the predecessor count of a node is its depth. After a resolved prefix is removed, all remaining predecessor counts lose the same offset. A strict ancestor has strictly smaller depth. Consequently the queried set $A$ is an ancestor-closed subset of the residual forest.
+
+Every new edge has both endpoints in $A$. No node outside $A$ has an old path into $A$, so a new SCC cannot contain an unqueried node. The queried representatives form a complete tournament; its SCC condensation is a chain. Including existing paths among queried nodes still gives a chain of SCC blocks. Replace $A$ by this chain, keeping every outside child-subtree attached to the block containing its former parent. The result is again a rooted forest, with exactly the new reachability relation.
+
+If there are two roots, no node is comparable with the other root's tree. If there is one root, that root is comparable with all nodes and is resolved. Remove it and continue along its unique child while there is one root. At the first branching node, that node is still resolved, but its removal exposes at least two roots; every remaining node misses a sibling branch. This describes precisely the resolved prefix. All its original vertices have smaller discovered in-reach than every unresolved vertex. Thus termination is equivalent to this prefix having total original-vertex weight at least $m$.
+\end{proof}
+
+For a residual forest node $v$, let $s(v)$ denote the number of SCC nodes in its subtree, including itself. The secondary scheduling key is $s(v)-1$. In the transitive case each weight is one. The first two queried nodes are therefore the two roots of smallest subtree size, regardless of the remaining $k-2$ query positions.
+
+\section{Transitive inputs: an explicit bound for every arity}
+\begin{theorem}\label{thm:transitive}
+On every transitive input,
+\begin{equation}\label{eq:transitive}
+Q(n,k,m;G^*)\le n-m+m\log_{3/2}n+m\log_2 n.
+\end{equation}
+In particular, $Q=O(n+m\log m)$ with an absolute constant independent of $k$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:forest} and remove resolved vertices as soon as they become available. A phase is an interval between two such removals; there are at most $m$ phases containing queries before termination. Subtree sizes never decrease before their root vertex is removed: comparisons add descendants, and a descendant cannot be output before its ancestor. Within a phase, the smallest root subtree size never decreases.
+
+Consider the first two roots of a query. Let $a$ be the old subtree size of their better root and $b$ the size of their worse root. Their old subtrees are disjoint. The query puts the worse root below the better one, so the latter's subtree grows to at least $a+b$. Partition queries into three classes.
+
+\begin{enumerate}[leftmargin=*]
+\item If the better root is outside the true top $m$, the worse root is also outside. The worse root now has an ancestor that will not be removed before termination. It can never be a root again. Distinct queries in this class have distinct worse roots, giving at most $n-m$ queries.
+\item If the better root is in the top $m$ and $b\ge a/2$, its subtree grows by a factor at least $3/2$. Each of the top $m$ vertices can receive at most $\log_{3/2}n$ such charges.
+\item Otherwise $b<a/2$. Because these are the two smallest roots, $b$ is the smallest old root size and $a$ the second smallest. Every other root has size at least $a$. The best queried vertex must be an old root, since the query is ancestor-closed; it cannot be the worse root of size $b$. The new merged root tree therefore has size at least $a$, and every unqueried root does as well. Before any resolved-prefix removal, the minimum root size has more than doubled. Such a doubling can occur at most $\log_2 n$ times in one phase.
+\end{enumerate}
+Summing proves \eqref{eq:transitive}. Finally,
+\[
+m\ln n=m\ln m+m\ln(n/m)\le m\ln m+n/e,
+\]
+which proves the stated order of growth. This also gives the convenient weaker numerical bound $Q\le3n+3m\log_2 m$.
+\end{proof}
+
+\begin{corollary}\label{cor:pairwise}
+For $k=2$, Theorem~\ref{thm:transitive} holds even when the hidden tournament is nontransitive.
+\end{corollary}
+\begin{proof}
+A pairwise query compares two incomparable roots. Adding their one directed edge cannot create a cycle. Thus the revealed graph remains a forest of singleton SCCs. Its final output order extends every revealed comparison and can be completed to a transitive hidden order giving exactly the same transcript. Apply Theorem~\ref{thm:transitive} to this completion.
+\end{proof}
+
+\section{Arbitrary tournaments and the fixed-arity conjecture}
+\begin{theorem}\label{thm:general}
+For every hidden tournament, there are integers $s\le m-1$ and $M\le n-1$ such that
+\begin{equation}\label{eq:general}
+Q\le 1+n+3M+
+\frac{s\ln n+M\ln\min\{k,s+1\}}{\ln(3/2)}
++(s+1)\log_2 n.
+\end{equation}
+Consequently,
+\[
+Q=O\!\left(n[1+\log\min\{k,m\}]+m\log m\right)
+\]
+with absolute constants. In particular, Conjecture 63 holds for every fixed $k$, with an implied constant allowed to depend on $k$. For every fixed target size $m$, the bound is $O(n)$ uniformly in $k$.
+\end{theorem}
+\begin{proof}
+Charge the final query separately. Let $S$ be the set of all original vertices resolved and conceptually removed strictly before that final query, and put $s=|S|<m$. Each SCC throughout this earlier execution is either contained in $S$ or disjoint from $S$: SCCs never split, and all members of an SCC resolve together. Call the former components marked. In particular, an unmarked component is never output during the execution being charged.
+
+Call an unmarked component blocked when it has an unmarked strict ancestor. Let $M$ be the total number of component nodes removed by mergers before the last query; $M\le n-1$. Calls that merge any components number at most $M$ and are charged separately. Every other query linearizes its selected forest ideal without contraction.
+
+Again examine the comparison between its two smallest roots, with better-root size $a$ and worse-root size $b$. If the better root is unmarked, the worse root is unmarked too: an ancestor of a vertex eventually output before the last query must itself be output by then. This turns its worse root from unblocked to blocked. Adding relations cannot undo blocked status, and deleting marked output nodes cannot remove an unmarked ancestor. If an ancestor merges without the blocked component, an unmarked ancestor still remains. Thus only creation of a new merged component can replenish the supply of unblocked components. There are initially at most $n$ such components, and at most $M$ newly created merger components. Hence this class contains at most $n+M$ queries.
+
+For marked winners with $b\ge a/2$, use
+\[
+\Phi=\sum_{C\text{ marked}}\ln s(C).
+\]
+Each such nonmerging query raises $\Phi$ by at least $\ln(3/2)$. All other nonmerging queries are nondecreasing for this potential. Its initial and final values, over the charged execution with all marked outputs removed, are zero. We bound its losses.
+
+An arbitrary merging query can be factored as follows. First order all selected nodes into a chain, consistently with the old forest and with the new SCC blocks contiguous. Such an order exists by ordering the new SCC blocks and taking an old-order linear extension inside each block. This step increases subtree sizes. Then contract each new SCC block of $c$ consecutive chain nodes, writing $d=c-1$.
+
+If the block is marked, removing $d$ marked terms costs at most $d\ln n$. A retained marked term and marked strict ancestors can also shrink. All these unresolved ancestors belong to the selected ideal, so there are at most $k-c$ of them. If the first block node has old subtree size $t$, the contracted node has size $t-d$, and any retained block node's old size is at most $t$. The affected ancestor sizes are distinct integers strictly larger than $t\ge c$. Hence their total logarithmic shrinkage, including a retained block term if applicable, is at most
+\[
+\sum_{j=c}^{k}\ln\frac{j}{j-d}
+=\ln\binom{k}{d}\le d\ln k.
+\]
+For an unmarked block the same bound applies to its marked ancestors, without any deleted marked terms.
+
+There are also at most $s$ marked retained or ancestor terms in total. Bounding their distinct subtree sizes below by $c,c+1,\ldots,c+s-1$ gives the independent estimate
+\[
+\sum_{j=c}^{c+s-1}\ln\frac{j}{j-d}
+=\ln\binom{d+s}{d}\le d\ln(s+1).
+\]
+The last inequality follows by mapping all length-$d$ sequences on $s+1$ symbols onto their multisets. If $s=0$, the sum is empty and the loss is zero. Combining the two estimates bounds the contraction shrinkage by $d\ln\min\{k,s+1\}$.
+
+The number of marked component terms deleted by marked mergers plus the number deleted by output is exactly $s$: there are initially $s$ marked singleton nodes and none remain. Those losses are at most $s\ln n$. The additional contraction shrinkage is at most $M\ln\min\{k,s+1\}$. Therefore the number of marked good queries is at most
+\[
+\frac{s\ln n+M\ln\min\{k,s+1\}}{\ln(3/2)}.
+\]
+
+For the remaining nonmerging queries, $b<a/2$, the minimum root size more than doubles before output, just as in Theorem~\ref{thm:transitive}. A contraction removing $d$ component nodes can lower the minimum root size by at most $d$: linearization cannot lower it, and no root tree loses more than the total number of contracted nodes. For positive integer sizes, the resulting decrease in the base-two logarithm is at most $d$. There are at most $s+1$ intervals between marked-output deletions; thus these bad queries number at most $(s+1)\log_2 n+M$.
+
+Adding outside-winner charges, good queries, bad queries, merging calls, and the final call proves \eqref{eq:general}. The conversion from $\log n$ to $\log m$ uses the same inequality as before. For fixed $k$, \eqref{eq:scale} is comparable, with $k$-dependent constants, to $n+m\log m$ (with $m=1$ handled separately if desired).
+\end{proof}
+
+
+\section{Exact epochs and the improved bound}
+Put $h=k-1$, $q_0=\lceil(n-1)/h\rceil$, and
+\[
+c_0=1+\frac{\ln2}{\ln(3/2)}=2.709511291\ldots.
+\]
+\begin{theorem}[Combined epoch bound]\label{thm:epoch}
+For arbitrary tournaments and $k\ge3$, let $S$ be the original vertices output strictly before the final query, $s=|S|<m$. Let $M\le n-1$ count component nodes consumed by contractions through the last such output event, with $M=0$ if there is no such event. Then
+\begin{align}
+Q\le q_0
+&+s\left(2+\frac{c_0\log_2 n-2}{h}\right)\notag\\
+&+\frac{M}{h}\left(1+\frac{\ln\min\{k,s+1\}}{\ln(3/2)}\right).
+\label{eq:epoch}
+\end{align}
+For $k=2$ the sharper bound is
+\[
+Q\le n-1+(m-1)(c_0\log_2 n-1).
+\]
+For transitive inputs $M=0$, and \eqref{eq:epoch} holds with $s$ replaced by $m-1$.
+\end{theorem}
+\begin{proof}
+\textbf{Epochs.}
+After deleting the resolved trunk, suppose the residual forest has $\rho\ge2$ roots. While $\rho>k$, a query selects the $k$ smallest root trees and replaces them by one root tree, even if SCCs merge. The root count drops by exactly $h$, and no output is possible. Once $2\le\rho\le k$, the query includes every root, possibly together with descendants, and resolves at least its source SCC. Thus an epoch starting with $\rho$ roots and ending at the next output event has exactly
+\[
+\left\lceil\frac{\rho-1}{h}\right\rceil
+\]
+queries. Here $k$ is fixed throughout the epoch.
+
+\textbf{Output degrees.}
+Let $P$ be the number of SCC nodes output before the final query, $E$ their number of output events, and $D_{\rm out}$ the sum of their outdegrees at deletion. Each event deletes a trunk of $p$ nodes whose first $p-1$ nodes have one child and whose last node has $\rho\ge2$ children. Therefore
+\[
+\sum_{\rm events}(\rho-1)=D_{\rm out}-P.
+\]
+The first epoch costs $q_0$; each prefinal event determines the length of the following epoch, including the final one. Integer ceiling bounds give
+\begin{equation}\label{eq:epoch-account}
+Q\le q_0+\frac{D_{\rm out}-P+(h-1)E}{h},
+\qquad E\le P\le s.
+\end{equation}
+
+\textbf{Marked degree.}
+Use the same monochromatic marking by original vertices as in Theorem~\ref{thm:general}. For charging, stop the prefix immediately after the last prefinal output event, when all marked vertices have been removed. The remaining root-only calls of the final epoch contain no marked nodes and are already included in \eqref{eq:epoch-account}.
+
+Track $D_S=\sum_{C\text{ marked}}\deg^+(C)$. Initially and finally $D_S=0$. Factor a query into a virtual chain, respecting the old forest and keeping each new SCC block contiguous, followed by contraction of those blocks. A marked block contraction consuming $d$ component nodes removes exactly $d$ marked internal child edges, decreasing $D_S$ by $d$. An unmarked block contraction leaves $D_S$ unchanged.
+
+A query containing descendants necessarily includes all roots and ends an epoch. If $J$ is the number of such queries in the charged prefix, then $J\le E$. Each adds at most $h$ marked child edges through its virtual chain.
+
+Every query in the charged prefix contains exactly $k$ representatives: if fewer unresolved SCCs remained, querying all of them would resolve every remaining vertex and the query would be final. For a root-only query, let its virtual chain order be $v_1,\ldots,v_k$, with old subtree sizes $a_i$ and suffix sums $b_i=\sum_{j>i}a_j$. Call a created edge bad if $b_i<a_i/2$, and good otherwise. Let $G$ count good edges whose parent is marked, and let $B$ count all bad edges, in root-only queries. Then
+\begin{equation}\label{eq:epoch-degree}
+D_{\rm out}\le G+B+hJ.
+\end{equation}
+
+\textbf{Good edges.}
+Each good marked-parent edge increases the potential
+\[
+\Phi=\sum_{C\text{ marked}}\ln s(C)
+\]
+by at least $\ln(3/2)$. The contraction and output losses proved in Theorem~\ref{thm:general} total at most
+$s\ln n+M\ln\min\{k,s+1\}$. All other virtual linearizations are nondecreasing. Consequently
+\begin{equation}\label{eq:epoch-good}
+G\le\frac{s\ln n+M\ln\min\{k,s+1\}}{\ln(3/2)}.
+\end{equation}
+
+\textbf{Bad edges.}
+For two bad indices $i<j$,
+\[
+a_i>2b_i\ge2a_j.
+\]
+Even the last bad size exceeds twice the smallest selected size, since its suffix is nonempty. Hence, writing $a_{\min}$ and $a_{\max}$ for the smallest and largest selected sizes,
+\[
+\#\{\text{bad edges}\}\le\log_2(a_{\max}/a_{\min}).
+\]
+The selected roots are the $k$ smallest. After virtual chaining, their merged root has size at least $a_{\max}$, and every unselected root also has size at least $a_{\max}$. Thus the bad-edge count is at most the increase in the logarithm of the minimum root size. A contraction consuming $d$ nodes lowers that logarithm by at most $d$. Telescoping over the $E\le s$ complete epochs in the charged prefix gives
+\begin{equation}\label{eq:epoch-bad}
+B\le E\log_2 n+M\le s\log_2 n+M.
+\end{equation}
+
+\textbf{Combination.}
+For $h\ge2$, use \eqref{eq:epoch-degree} in \eqref{eq:epoch-account}. Since $J\le E\le P\le s$,
+\[
+hJ-P+(h-1)E\le(2h-2)s,
+\]
+so
+\[
+Q\le q_0+\frac{G+B+(2h-2)s}{h}.
+\]
+Substituting \eqref{eq:epoch-good} and \eqref{eq:epoch-bad} proves \eqref{eq:epoch}. For $k=2$, no cycles can be revealed, $P=s$, and $J=M=0$; then $Q\le n-1+G+B-s$, giving the sharper pairwise formula.
+\end{proof}
+
+\begin{corollary}[Fixed target, uniformly in query size]\label{cor:fixed-target}
+There is an absolute constant in
+\[
+Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right).
+\]
+For every fixed $m$, this is $O_m(n/k)$ uniformly over $2\le k\le n$, and hence proves the conjectured order in that regime on all tournaments. In particular it covers top-three selection uniformly over query capacities. It also retains the fixed-$k$ conclusion for all $m$.
+\end{corollary}
+\begin{proof}
+Bound $s\le m-1$, $M\le n-1$, and use $m\ln(n/m)\le n/e$ to replace $m\ln n$ by $m\ln m+O(n)$. Since $n/k\ge1$, for fixed $m$ the additive $m$ term is absorbed into $O_m(n/k)$.
+\end{proof}
+
+Exact epoch counting combined with the marked-component contraction estimate supplies the factor $1/(k-1)$ in the principal terms, apart from the additive $m$. This term still prevents a fully uniform conclusion when $m$ grows. For example, on $n=k^2,m=n$, the bound allows $O(k^2)$ while the conjecture asks for $O(k)$.
+
+A separate exact SCC implementation checked all 9,216 runs from the 1,024 tournaments on five vertices, $k\in\{2,3,4\}$, and $m\in\{1,3,5\}$. It checked 21,184 local epoch transitions, exact top-one counts, pairwise acyclicity, and the derived bounds. The numerical check safely overestimates the theorem's prefix-specific $M$ by counting all prefinal contractions. These finite checks validate the implementation, while the proof above establishes the general result.
+
+\section{A complementary bound when queries are large}
+\begin{theorem}\label{thm:depth}
+For arbitrary tournaments,
+\begin{equation}\label{eq:depth}
+Q\le 1+\left\lfloor
+\frac{\binom n2+k(m-1)}{\binom k2}
+\right\rfloor.
+\end{equation}
+Thus $Q=O((n/k)^2+m/k+1)$ uniformly in all parameters.
+\end{theorem}
+\begin{proof}
+Every nonfinal call uses exactly $k$ SCC representatives: if fewer unresolved components remain, querying all of them makes their condensation a chain and resolves all remaining vertices.
+
+For a nonfinal call, let $D$ be the largest residual depth among the $k$ selected nodes. Their ideal contains at most $kD$ comparable representative pairs, since a selected node has exactly its residual depth many ancestors in the ideal. Thus the number $a$ of newly comparable original-vertex pairs satisfies
+\[
+a\ge\binom k2-kD.
+\]
+Let $r$ be the number of newly resolved original vertices. We claim $r\ge D$. This is trivial for $D=0$. For $D\ge1$, all roots are selected. Any selected parent with an unqueried child has old depth at least $D-1$, because otherwise that child would precede a selected maximum-depth node. In the new chain of SCC blocks, take the first block with an outside child. The resolved trunk includes this block and all blocks before it. It contains an old ancestor path of at least $D$ component nodes, hence at least $D$ original vertices. If there is no such block, everything is resolved.
+
+Consequently $a+kr\ge\binom k2$. Sum over all calls except the last. A pair can become comparable only once, giving $\sum a\le\binom n2$. Before the final call, fewer than $m$ original vertices have resolved, so $\sum r\le m-1$. This proves the bound.
+\end{proof}
+
+\begin{corollary}
+For $m=1$, the query count on every tournament is
+\[
+\left\lceil\frac{n-1}{k-1}\right\rceil.
+\]
+\end{corollary}
+\begin{proof}
+While the residual forest has $\rho>k$ roots, each query replaces $k$ roots by one, reducing the root count by exactly $k-1$. At least two roots remain, so no vertex is resolved. Once $2\le\rho\le k$, the next query includes every root and resolves its source SCC. Starting from $n$ roots, the first output therefore occurs after exactly $\lceil(n-1)/(k-1)\rceil$ calls on every input.
+\end{proof}
+
+\section{Computational certificates and their limits}
+The accompanying source bundle includes independent implementations using explicit reachability and the forest representation. Fixed transitive rank permutations are supplied, so the checked examples do not depend on an inconsistent online oracle. The verifier compares complete query sets and responses, not merely the final call count. A separate SCC implementation checks the local inequalities of Theorem~\ref{thm:depth} on 33,416 tournaments and 96,633 nonfinal full queries, including every tournament on six vertices with $k=3$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $k$ & $m$ & $Q$ & $\B(n,k,m)$\\
+\midrule
+100 & 10 & 100 & 43 & 33\\
+256 & 16 & 256 & 72 & 51\\
+1024 & 32 & 1024 & 155 & 99\\
+4096 & 64 & 4096 & 331 & 195\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empirical curve in the paper's Section K.6 is larger than the raw conjectured scale:
+\[
+E(n,k,m)=\left\lceil\frac{n-1}{k-1}\right\rceil+
+\frac{m-1}{k-1}(1+\log_k m).
+\]
+For the last certified input, $E(4096,64,4096)=260$, so $331>1.25\cdot260=325$. This rules out a universal factor-$1.25$ guarantee even for that larger empirical curve. It does not contradict the paper's report restricted to its particular experimental sample, and does not refute $O(\B)$. The smaller example $Q=43$ exceeds $1.25\B=41.25$ but does not exceed $1.25E=55$.
+
+A consistent adversary orders a queried ideal by decreasing old subtree size, breaking ties by vertex ID. Ancestors have strictly larger subtrees, so every response is a legal linear extension. Its final total order can be frozen and replayed. Larger calculations for $n=k^2$, $m=n$ give:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $Q$ & $Q/k$ & $\B=3(k+1)$\\
+\midrule
+128 & 693 & 5.4141 & 387\\
+256 & 1458 & 5.6953 & 771\\
+512 & 3090 & 6.0352 & 1539\\
+1024 & 6534 & 6.3809 & 3075\\
+2048 & 13700 & 6.6895 & 6147\\
+4096 & 28678 & 7.0015 & 12291\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest calculations use the compressed simulator; they have not all been independently replayed by the explicit-reachability implementation. The small fixed-input certificates have that stronger validation. Increasing ratios suggest examining the uniform-$k$ conjecture carefully, but no proved recurrence or unbounded-ratio theorem is asserted here.
+
+\section{What remains unresolved}
+The established bounds prove the conjecture at every fixed arity and at every fixed target size, the latter uniformly over query capacities. They do not attain the conjectured joint dependence on $k$ and $m$ when both vary; in particular, the additive $m$ term remains. On $n=k^2$, $m=n$, the conjecture predicts $O(k)$; both the epoch theorem and the complementary theorem here give $O(k^2)$. The numerical examples do not close this gap.
+
+The underlying oracle does permit more efficient sorting schedules: Beigel and Gill's classical work gives the order $n\log n/(k\log k)$ for unrestricted $k$-sorter algorithms \cite{beigel}. Thus proving an optimal bound for some scheduler is distinct from proving it for this greedy scheduler. The forest reduction isolates the latter question as a concrete process of selecting shallow forest ideals and replacing them by chains, with SCC contractions in the general case.
+
+\begin{thebibliography}{9}
+\bibitem{blitzrank}
+S. Agrawal, T. H. Nguyen, and D. Kiela,
+\emph{BlitzRank: Principled Zero-shot Ranking Agents with Tournament Graphs},
+arXiv:2602.05448v4, 25 May 2026. Algorithm 1 and Appendix K, especially Conjecture 63.
+\url{https://arxiv.org/html/2602.05448v4}.
+\bibitem{beigel}
+R. Beigel and J. Gill,
+\emph{Sorting $n$ objects with a $k$-sorter}.
+Author-hosted abstract and paper link:
+\url{https://www.cis.temple.edu/~beigel/papers/bg-ksort-ieeetoc.html}.
+\end{thebibliography}
+\end{document}
