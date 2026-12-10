@@ -17,9 +17,11 @@ python3 code/verify_depth_bound.py
 python3 code/verify_epoch_extension.py
 python3 code/verify_pairwise_bounds.py --full
 python3 code/verify_shadow_entropy.py
+python3 code/exact_forest.py --check
+python3 code/verify_rotation.py
 ```
 
-The proofs are in the [counterexample](../paper/uniform_counterexample.pdf) and [upper bounds](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
+See the [uniform bounds](uniform_bounds.md), [square lower bound](square_lower.md), [large-$n$ analysis](large_n_lower.md), [transitive counterexample](../paper/uniform_counterexample.pdf) and [epoch analysis](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
 
 ## Transitive counterexample
 
@@ -115,3 +117,17 @@ make paper
 ```
 
 Both manuscripts are checked into the paper directory as PDFs with their editable LaTeX sources.
+
+
+## Exact finite values and the square rotation
+
+```bash
+python3 code/exact_forest.py --check
+python3 code/exact_forest.py 8 3
+python3 code/exact_forest.py 8 3 --transitive
+python3 code/verify_rotation.py
+```
+
+The [exact recurrence](uniform_bounds.md) uses ordered SCC partitions of the queried ideal and checks which pairs have already been compared. Its independent test compares all 140 target-specific worst cases for sizes two through six with direct enumeration, including both unrestricted tournaments and total orders. Each reported tuple is indexed by increasing target size, starting at one. Each coordinate may use its own worst input. The running time grows exponentially.
+
+The [square lower bound](square_lower.md) has a repeated operation that advances one stream and reproduces the same forest shape. The rotation check starts with that shape and runs two complete cycles for every combination of three to eight main roots, stem lengths 2, 3, 5 and three choices for the number of extra arms. It checks 4,536 queries. The same program checks 11,580 intervals of possible supply widths at twelve large capacities using integer arithmetic. These tests cover the resource inequalities and the repeating configuration. The full initialization from isolated vertices is justified by the written proof.

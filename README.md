@@ -1,16 +1,19 @@
 # BlitzRank conjectures
 
-**Conjecture 63 fails with a single constant uniform in $k$ and $m$, even on transitive inputs.** For every $k\ge2$ there is a fixed permutation on $n=k^2$ items for which the specified scheduler requires
+**The worst-case query count for $n=m=k^2$ is $\Theta(k\ln k)$ over all tournaments.** The proposed scale in Conjecture 63 is $3(k+1)$. The uniform version already fails on transitive inputs, where a separate construction forces $\Omega(k\sqrt{\ln k})$ queries.
 
-$$
-Q_\pi(k^2,k,k^2)\ge \frac{k}{4}\sqrt{\ln(k/2)}
-$$
+The scheduler admits a sharp bound in terms of $r=n/k$ alone. Write $L=\ln(2r)$ and $t=\ln(1+n/m)$. With absolute implied constants the more detailed estimates are
 
-queries to sort all the items. The conjectured scale is $3(k+1)$. Their ratio is unbounded as $k$ grows.
+| Input class | Upper bound |
+|---|---|
+| Every tournament | $O(r+\min\{m+mL/k,\ rL/t\})$ |
+| Transitive tournaments | $O(r+mL/k)$ |
 
-[Counterexample and proof (PDF)](paper/uniform_counterexample.pdf) · [LaTeX source](paper/uniform_counterexample.tex) · [Upper bounds (PDF)](paper/query_bounds.pdf) · [Model](docs/model.md) · [Verification](docs/verification.md)
+The bound $O(rL)$ holds uniformly and is attained in order on the square diagonal. The exact finite recurrence computes the worst case for each triple. A matching asymptotic expression retaining the dependence on all three parameters is open.
 
-The fixed-parameter cases both hold on **all tournaments**. For each fixed query capacity $k$ the conjectured order holds uniformly in the target size $m$. For every fixed $m$, including top-three selection, the scheduler takes $O_m(n/k)$ queries uniformly in $k$.
+[Uniform estimates and exact recurrence](docs/uniform_bounds.md) · [Square lower bound](docs/square_lower.md) · [Large-$n$ transitive lower bound](docs/large_n_lower.md) · [Transitive counterexample (PDF)](paper/uniform_counterexample.pdf) · [Model](docs/model.md) · [Verification](docs/verification.md)
+
+The proof notes present research arguments. The finite checks cover small instances and the repeating part of the square construction. The large preparation argument is mathematical and has no end-to-end computational verification.
 
 ## Problem and status
 
@@ -27,6 +30,10 @@ $$
 | Conjecture 63 for each fixed $k$, on all tournaments | Proved; the implied constant may depend on $k$ |
 | Conjecture 63 for each fixed $m$, uniformly over $k$ | Proved: $Q=O_m(n/k)$ |
 | One constant valid for all $n,k,m$ | **False**, even for transitive tournaments and even along some sequences with $m=o(n)$ |
+| Sharp uniform bound in $r=n/k$ alone | $\Theta(r\ln(2r))$ as a worst-case envelope over all tournaments |
+| Square diagonal, all tournaments | $\Theta(k\ln k)$ |
+| Square diagonal, transitive inputs | Between $\Omega(k\sqrt{\ln k})$ and $O(k\ln k)$ |
+| All targets when $\ln n\ge C k\ln^2(100k(1+\ln n))$ for sufficiently large $C$ | $\Theta((n+m\ln n)/k)$ in both models |
 | Exact top-one count on every tournament | Proved: $\lceil(n-1)/(k-1)\rceil$ |
 | Pairwise queries, arbitrary tournaments | Proved explicit bound below; every transcript has a transitive completion |
 | Exact pairwise worst-case count for $m\le2$ | Proved and optimal |
@@ -62,7 +69,9 @@ Each answer preserves every comparison already made. The final permutation repro
 
 ## Upper bounds and the forest structure
 
-The [upper-bound manuscript](paper/query_bounds.pdf) and its [source](paper/query_bounds.tex) give the following estimate on arbitrary tournaments, with an absolute implied constant.
+The [uniform proof](docs/uniform_bounds.md) counts selected vertices by depth and subtree size. At a given depth the old subtrees are disjoint. Within each size range only a few can enter the new chain without a large gain in subtree size. Large gains are bounded by a logarithmic potential. The [square lower bound](docs/square_lower.md) constructs a forest with about $\log_2 k$ visible trees that reproduces its shape after each query.
+
+For comparison, the [epoch manuscript](paper/query_bounds.pdf) and its [source](paper/query_bounds.tex) give the following estimate on arbitrary tournaments, with an absolute implied constant.
 
 $$
 Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right).
@@ -103,7 +112,7 @@ $$
 Q\le1+\left\lfloor\frac{\binom n2+k(m-1)}{\binom k2}\right\rfloor.
 $$
 
-The sharp worst-case order remains open. On $n=m=k^2$ the proved lower bound is $\Omega(k\sqrt{\ln k})$, and the upper bounds above give $O(k^2)$.
+The [exact solver](code/exact_forest.py) enumerates feasible ordered partitions of a query and remembers direct comparisons between surviving representatives. For example, at $n=8,k=3$ both the general and transitive worst-case counts by target size are $(4,5,6,7,8,9,9,9)$.
 
 ## Information lower bounds and counterexamples
 
@@ -138,16 +147,18 @@ The [larger compressed simulations](results/empirical_counts.json) use a differe
 
 ## Reproduce the results
 
-The verification scripts require Python 3.10 or later and use only the standard library. From the repository root:
+The verification scripts require Python 3.10 or later and use only the standard library. Run the following command from the repository root.
 
 ```bash
 make verify
 ```
 
-This runs six checks and writes the reports in `results/`:
+The exact recurrence and square rotation checks print their counts. The other six checks write reports in `results/`.
 
 | Check | Scope |
 |---|---|
+| Exact recurrence | 140 coordinatewise maxima against independent exhaustive enumeration through $n=6$ in both models |
+| Square rotation | 4,536 transitions in 54 tests and 11,580 intervals of supply widths at 12 large capacities |
 | Uniform counterexample | All 59,115 targets on 276 inputs, including independent full replay on 272 inputs |
 | Fixed transitive certificates | Five inputs, up to $n=4096$; complete query/response agreement between independent engines |
 | Complementary depth bound | 33,416 inputs and 96,633 nonfinal full queries |
@@ -155,9 +166,9 @@ This runs six checks and writes the reports in `results/`:
 | Pairwise formula | All 46,232 permutations for $2\le n\le8$; 999 heavy-first inputs through $n=1000$, covering 500,499 targets |
 | Shadows and entropy | Three exact transcripts, SCC compatibility, integer output counting, and $9^{32}>(9!)^5$ |
 
-The finite checks support the implementations and certificates. The manuscript contains the arguments for the general upper bounds. [verification.md](docs/verification.md) gives individual commands, output paths, and the different verification levels used for larger simulations.
+The finite checks support the implementations and certificates. The [uniform proof](docs/uniform_bounds.md) contains the arguments for the general upper bounds. [verification.md](docs/verification.md) gives individual commands, output paths, and the different verification levels used for larger simulations.
 
-To rebuild both manuscripts with [Tectonic](https://tectonic-typesetting.github.io/):
+The following target rebuilds the two PDF manuscripts with [Tectonic](https://tectonic-typesetting.github.io/).
 
 ```bash
 make paper
@@ -168,7 +179,7 @@ make paper
 | Path | Contents |
 |---|---|
 | [`paper/`](paper/) | Counterexample and upper bounds, with both PDFs and LaTeX sources |
-| [`docs/`](docs/) | Oracle conventions, pairwise bounds, shadow counterexample, entropy arguments, and reproduction guide |
+| [`docs/`](docs/) | Uniform estimates, matching regimes, exact recurrence, model, and reproduction guide |
 | [`code/`](code/) | Independent reachability/forest simulators and certificate verifiers |
 | [`data/density/`](data/density/) | Static permutations generated by the path construction |
 | [`data/certificates/`](data/certificates/) | Fixed transitive permutations for direct replay |

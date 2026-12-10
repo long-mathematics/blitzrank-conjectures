@@ -10,6 +10,8 @@ verify:
 	$(PYTHON) code/verify_epoch_extension.py
 	$(PYTHON) code/verify_pairwise_bounds.py --full
 	$(PYTHON) code/verify_shadow_entropy.py
+	$(PYTHON) code/exact_forest.py --check
+	$(PYTHON) code/verify_rotation.py
 
 paper:
 	cd paper && $(TECTONIC) uniform_counterexample.tex
