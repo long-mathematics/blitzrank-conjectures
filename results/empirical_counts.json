@@ -1,5 +1,5 @@
 {
-  "status": "Uniform Conjecture 63 remains unresolved. Finite ratios do not disprove a big-O statement.",
+  "status": "These finite heavy-first and block counts are separate from the proof of nonuniformity in paper/uniform_counterexample.pdf.",
   "source": "https://arxiv.org/html/2602.05448v4",
   "adversary": "Every response is a valid linear extension, so a fixed transitive total-order completion reproduces the run.",
   "heavy_first_square": [

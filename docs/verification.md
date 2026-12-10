@@ -11,6 +11,7 @@ make verify
 This is equivalent to the following commands:
 
 ```bash
+python3 code/verify_density.py
 python3 code/verify_certificates.py --large
 python3 code/verify_depth_bound.py
 python3 code/verify_epoch_extension.py
@@ -18,7 +19,27 @@ python3 code/verify_pairwise_bounds.py --full
 python3 code/verify_shadow_entropy.py
 ```
 
-The general theorems are proved in the [manuscript](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
+The proofs are in the [counterexample](../paper/uniform_counterexample.pdf) and [upper bounds](../paper/query_bounds.pdf). These computations check the implementations, exact finite certificates, and local inequalities used in the proofs.
+
+## Transitive counterexample
+
+[Theorem 1 and its proof](../paper/uniform_counterexample.pdf) use one permutation for all $m$ at each $n=rk$. The [verifier](../code/verify_density.py) constructs the full order using exact rational comparisons of $W(v)/a(v)$ and breaks ties by least ID. It checks the selected paths, integer subtree growth and height inequalities, and the bound on successive path parameters. It uses floating point to cross-check the logarithmic sums, the $4kQ$ bound, and the theorem at every stopping target.
+
+The default run checks 59,115 targets across 276 permutations.
+
+- The 21 square cases have $n=k^2$ with $k=2,\ldots,16,24,32,48,64,96,128$.
+- The 255 other cases use $2\le r\le16$, $2\le k\le19$ and $r\ne k$. These include 105 cases with $r>k$.
+- All 276 runs are checked against their fixed final rank orders. For all 255 nonsquare cases and the 17 square cases through $k=32$, a separate bitset engine replays every query, response, and stopping time. The four larger squares use the construction engine and fixed-order checks.
+
+| $k$ | $n=m=k^2$ | Queries | Proposed scale $3(k+1)$ |
+|---:|---:|---:|---:|
+| 8 | 64 | 38 | 27 |
+| 16 | 256 | 84 | 51 |
+| 32 | 1,024 | 187 | 99 |
+| 64 | 4,096 | 407 | 195 |
+| 128 | 16,384 | 882 | 387 |
+
+The report is [density.json](../results/density.json). The fixed orders for [64 items](../data/density/density_n64_k8.json) and [1,024 items](../data/density/density_n1024_k32.json) include the SHA-256 digest of the full transcript. The extension to arbitrary input sizes in Corollary 8 is analytic. The verifier's grid covers multiples of $k$.
 
 ## Fixed transitive certificates
 
@@ -83,9 +104,9 @@ cd build
 
 The numeric arguments are values of $k$ with $n=k^2$; an argument `N:K` selects explicit values. This executable also writes diagnostic CSV traces in its working directory. The larger uncompressed cases require more time and memory than the compressed simulator.
 
-The increasing ratios in these data are finite evidence only. There is no asserted unbounded-ratio theorem.
+The ratios in this file concern different input families from the path construction in the [proof of nonuniformity](../paper/uniform_counterexample.pdf).
 
-## Manuscript
+## Manuscripts
 
 Install Tectonic and run:
 
@@ -93,4 +114,4 @@ Install Tectonic and run:
 make paper
 ```
 
-The compiled manuscript is checked into `paper/query_bounds.pdf`; its editable source is `paper/query_bounds.tex`.
+Both manuscripts are checked into the paper directory as PDFs with their editable LaTeX sources.

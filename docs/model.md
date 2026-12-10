@@ -58,4 +58,4 @@ The fully uniform question asks for an absolute $C$ such that $Q\le C\mathcal B$
 - For each fixed $k$, there is a $C_k$ valid for all $n,m$ and all tournaments.
 - For each fixed $m$, there is a $C_m$ valid for all $n,k$ and all tournaments.
 
-Neither the finite certificates nor the increasing empirical ratios establish that $Q/\mathcal B$ is unbounded. The uniform conjecture remains open.
+The [counterexample](../paper/uniform_counterexample.pdf) proves that $Q/\mathcal B$ is unbounded for this scheduler, even when all inputs are total orders. Both fixed-parameter statements hold. On $n=m=k^2$ the construction forces $\Omega(k\sqrt{\ln k})$ queries and $\mathcal B=3(k+1)$. The proof uses only transitive responses, so the distinction between SCC counts and original vertex counts never arises on these instances.

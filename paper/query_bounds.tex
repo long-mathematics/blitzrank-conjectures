@@ -17,7 +17,7 @@ We study the exact scheduler in Conjecture 63 of the BlitzRank paper (arXiv:2602
 \[
 Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right)
 \]
-on arbitrary tournaments. Thus the conjecture holds for every fixed target size $m$, uniformly over query sizes $k$, as well as for every fixed $k$. We also give a complementary bound for large queries and verify finite instances exceeding a universal factor $1.25$ relative to the paper's empirical reference curve. The version with one constant independent of both $k$ and $m$ remains unresolved.
+on arbitrary tournaments. Thus the conjecture holds for every fixed target size $m$, uniformly over query sizes $k$, as well as for every fixed $k$. We also give a complementary bound for large queries and verify finite instances exceeding a universal factor $1.25$ relative to the paper's empirical reference curve. A companion paper disproves the jointly uniform version on transitive inputs.
 \end{abstract}
 
 \section{Question and status}
@@ -30,7 +30,7 @@ Write $Q(n,k,m;G^*)$ for the number of calls made by the specified scheduler on 
 The published conjecture asserts $Q=O(\B)$ over all tournaments. We distinguish an absolute implied constant, independent of all three parameters, from a constant allowed to depend on a fixed $k$.
 
 \paragraph{Status of this note.}
-The fixed-$k$ statement and the fixed-$m$ statement uniformly over $k$ are proved below for all tournaments. The statement with one constant independent of both $k$ and $m$ remains unresolved here. No finite ratio $Q/\B$, however large, disproves a big-$O$ claim with an unspecified absolute constant.
+The fixed-$k$ statement and the fixed-$m$ statement uniformly over $k$ are proved below for all tournaments. The companion paper \cite{negative} disproves the statement with one absolute constant by forcing $\Omega(k\sqrt{\ln k})$ queries at $n=m=k^2$, where $\B=3(k+1)$.
 
 The scheduler chooses unresolved SCCs lexicographically by the number of predecessor SCCs, then the number of descendant SCCs, then its fixed ID rule. It queries one representative from each of the first $k$ such SCCs, or all of them if fewer remain. A vertex is resolved when it is comparable by reachability with every other vertex. It stops when the $m$ vertices of least discovered in-reach are resolved. These are the rules of Algorithm 1 and Conjecture 63 in \cite{blitzrank}; our analysis does not replace this scheduler by a different algorithm.
 
@@ -305,12 +305,12 @@ $k$ & $Q$ & $Q/k$ & $\B=3(k+1)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The largest calculations use the compressed simulator; they have not all been independently replayed by the explicit-reachability implementation. The small fixed-input certificates have that stronger validation. Increasing ratios suggest examining the uniform-$k$ conjecture carefully, but no proved recurrence or unbounded-ratio theorem is asserted here.
+The largest calculations use the compressed simulator; they have not all been independently replayed by the explicit-reachability implementation. The small fixed-input certificates have that stronger validation. The proof of an unbounded ratio in \cite{negative} uses a separate construction based on ratios of subtree sizes.
 
-\section{What remains unresolved}
-The established bounds prove the conjecture at every fixed arity and at every fixed target size, the latter uniformly over query capacities. They do not attain the conjectured joint dependence on $k$ and $m$ when both vary; in particular, the additive $m$ term remains. On $n=k^2$, $m=n$, the conjecture predicts $O(k)$; both the epoch theorem and the complementary theorem here give $O(k^2)$. The numerical examples do not close this gap.
+\section{The remaining gap}
+The established bounds prove the conjecture at every fixed arity and at every fixed target size, the latter uniformly over query capacities. The absolute-constant version fails by \cite{negative}. The sharp worst-case order is still unknown. At $n=m=k^2$ the lower bound is $\Omega(k\sqrt{\ln k})$ even for transitive inputs, while both the epoch theorem and the complementary theorem give $O(k^2)$.
 
-The underlying oracle does permit more efficient sorting schedules: Beigel and Gill's classical work gives the order $n\log n/(k\log k)$ for unrestricted $k$-sorter algorithms \cite{beigel}. Thus proving an optimal bound for some scheduler is distinct from proving it for this greedy scheduler. The forest reduction isolates the latter question as a concrete process of selecting shallow forest ideals and replacing them by chains, with SCC contractions in the general case.
+The underlying oracle does permit more efficient sorting schedules: Beigel and Gill's classical work gives the order $n\log n/(k\log k)$ for unrestricted $k$-sorter algorithms \cite{beigel}. The extra cost in \cite{negative} is incurred by the greedy scheduler. The forest reduction isolates the latter question as a concrete process of selecting shallow forest ideals and replacing them by chains, with SCC contractions in the general case.
 
 \begin{thebibliography}{9}
 \bibitem{blitzrank}
@@ -323,5 +323,9 @@ R. Beigel and J. Gill,
 \emph{Sorting $n$ objects with a $k$-sorter}.
 Author-hosted abstract and paper link:
 \url{https://www.cis.temple.edu/~beigel/papers/bg-ksort-ieeetoc.html}.
+\bibitem{negative}
+C.~D.~Long,
+\emph{A Transitive Counterexample to the Uniform Query Bound for BlitzRank},
+companion manuscript (2026), \texttt{uniform\_counterexample.pdf}.
 \end{thebibliography}
 \end{document}

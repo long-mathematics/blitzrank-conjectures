@@ -179,8 +179,7 @@ $$
 9^{32} > (9!)^5.
 $$
 
-This does not rule out an unspecified uniform big-O constant. It also does
-not assert that `R_9` is an achievable constant, nor that it is the largest
+This counting argument alone is compatible with a larger uniform constant for other algorithms. The [scheduler-specific counterexample](../paper/uniform_counterexample.pdf) rules out every uniform constant for BlitzRank. The counting argument does not assert that `R_9` is an achievable constant, nor that it is the largest
 obstruction supplied by more refined lower-bound methods.
 
 ## Reproducibility

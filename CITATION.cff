@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this repository if you use its proofs, code, or certificates."
-title: "BlitzRank conjectures: epoch accounting and query bounds"
+title: "BlitzRank conjectures: a transitive counterexample and query bounds"
 type: software
 authors:
   - family-names: Long

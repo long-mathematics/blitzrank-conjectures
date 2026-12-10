@@ -1,24 +1,22 @@
 # BlitzRank conjectures
 
-Query complexity of the BlitzRank tournament-graph scheduler: proofs, information lower bounds, explicit counterexamples, and reproducible computations.
-
-For $n$ items, query capacity $k$, and an ordered target of $m$ items, the principal result is the **all-tournament bound**
+**Conjecture 63 fails with a single constant uniform in $k$ and $m$, even on transitive inputs.** For every $k\ge2$ there is a fixed permutation on $n=k^2$ items for which the specified scheduler requires
 
 $$
-Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right),
+Q_\pi(k^2,k,k^2)\ge \frac{k}{4}\sqrt{\ln(k/2)}
 $$
 
-with an absolute implied constant. It proves the order proposed in Conjecture 63 of the [BlitzRank paper](https://arxiv.org/html/2602.05448v4) for every fixed $k$, and for **every fixed $m$ uniformly over $k$**. In particular, top-three selection takes $O(n/k)$ queries under the specified scheduler, with a constant independent of $n$ and $k$.
+queries to sort all the items. The conjectured scale is $3(k+1)$. Their ratio is unbounded as $k$ grows.
 
-**The full conjecture, with one constant independent of both $k$ and $m$, remains open.**
+[Counterexample and proof (PDF)](paper/uniform_counterexample.pdf) · [LaTeX source](paper/uniform_counterexample.tex) · [Upper bounds (PDF)](paper/query_bounds.pdf) · [Model](docs/model.md) · [Verification](docs/verification.md)
 
-**Read:** [Research manuscript (PDF)](paper/query_bounds.pdf) · [LaTeX source](paper/query_bounds.tex) · [Model and scope](docs/model.md) · [Verification guide](docs/verification.md)
+The fixed-parameter cases both hold on **all tournaments**. For each fixed query capacity $k$ the conjectured order holds uniformly in the target size $m$. For every fixed $m$, including top-three selection, the scheduler takes $O_m(n/k)$ queries uniformly in $k$.
 
 ## Problem and status
 
 Assume $n\ge2$, $2\le k\le n$, and $1\le m\le n$. A query reveals the induced tournament on at most $k$ selected items. In nontransitive inputs, the target order respects the strongly connected component (SCC) tiers; items in the same hidden SCC are tied. The scheduler orders unresolved SCCs by their numbers of predecessor SCCs, then descendant SCCs, with fixed ID ties, and queries one representative per selected SCC.
 
-The conjectured scale is
+Conjecture 63 in [Agrawal, Nguyen and Kiela](https://arxiv.org/html/2602.05448v4#A11.SS3) proposes the scale
 
 $$
 \mathcal B(n,k,m)=\frac{n-1}{k-1}+\frac{m-1}{k-1}\log_k m.
@@ -28,7 +26,7 @@ $$
 |---|---|
 | Conjecture 63 for each fixed $k$, on all tournaments | Proved; the implied constant may depend on $k$ |
 | Conjecture 63 for each fixed $m$, uniformly over $k$ | Proved: $Q=O_m(n/k)$ |
-| One constant valid for all $n,k,m$ | Open |
+| One constant valid for all $n,k,m$ | **False**, even for transitive tournaments and even along some sequences with $m=o(n)$ |
 | Exact top-one count on every tournament | Proved: $\lceil(n-1)/(k-1)\rceil$ |
 | Pairwise queries, arbitrary tournaments | Proved explicit bound below; every transcript has a transitive completion |
 | Exact pairwise worst-case count for $m\le2$ | Proved and optimal |
@@ -39,7 +37,36 @@ $$
 
 The proofs concern the paper's SCC-count scheduler. The released implementation uses a different reach-count convention on cyclic inputs; [model.md](docs/model.md) describes that distinction.
 
+## The counterexample
+
+For $n=rk$ with $r,k\ge2$, a single total order $\pi$ works for every stopping target $m$. With $\ln_+ x=\max(0,\ln x)$, [Theorem 1](paper/uniform_counterexample.pdf) gives
+
+$$
+Q_\pi(n,k,m)\ge \frac{1}{2k}\sum_{i=1}^m
+\sqrt{\ln_+\!\left(\frac{n-i+1}{k}\right)}.
+$$
+
+For arbitrary $n$, the construction gives the lower bound
+
+$$
+Q_\pi(n,k,m)=\Omega\!\left(\frac nk+\frac mk\sqrt{\ln(n/k)}\right).
+$$
+
+For example, take $n=k^2$ and $m=\lfloor n/(\ln k)^{1/4}\rfloor$. The requested fraction tends to zero, but the construction still needs $\Omega(k(\ln k)^{1/4})$ queries against a proposed $O(k)$ bound.
+
+The adversary starts with disjoint sorted lists. For each later query it forms paths in the revealed forest, prioritizing the ratio of the full subtree size to the number of queried vertices in that subtree. This limits each vertex's increase in known successors. A branch left at the end of a path constrains how much farther the next query can reach below the same vertex. Summing those constraints over the run gives the lower bound.
+
+Each answer preserves every comparison already made. The final permutation reproduces the entire run, including every earlier stopping time. The construction uses only truthful rankings of the queried sets. The lower bound concerns the scheduler specified in the conjecture.
+
+[Verification code](code/verify_density.py) · [Recorded results](results/density.json) · [Fixed permutations](data/density/)
+
 ## Upper bounds and the forest structure
+
+The [upper-bound manuscript](paper/query_bounds.pdf) and its [source](paper/query_bounds.tex) give the following estimate on arbitrary tournaments, with an absolute implied constant.
+
+$$
+Q=O\!\left(\frac{n[1+\log\min\{k,m\}]+m\log m}{k}+m\right).
+$$
 
 The revealed reachability order on SCCs is always a rooted forest. Each query selects an ancestor-closed set, replaces it by a chain of SCC blocks, and contracts those blocks. Resolved items form an initial trunk. An epoch beginning with $\rho$ unresolved roots takes exactly
 
@@ -76,7 +103,7 @@ $$
 Q\le1+\left\lfloor\frac{\binom n2+k(m-1)}{\binom k2}\right\rfloor.
 $$
 
-The remaining gap is substantial when both parameters grow. For example, at $n=k^2$ and $m=n$, the conjecture asks for $O(k)$ queries, while these upper bounds allow $O(k^2)$.
+The sharp worst-case order remains open. On $n=m=k^2$ the proved lower bound is $\Omega(k\sqrt{\ln k})$, and the upper bounds above give $O(k^2)$.
 
 ## Information lower bounds and counterexamples
 
@@ -107,7 +134,7 @@ The fixed-input certificate at $(n,k,m)=(4096,64,4096)$ gives $Q=331$, while $E=
 
 An explicit five-item tournament also takes three queries while one compatible transitive shadow takes two. Another compatible shadow reproduces all three queries. This refutes **arbitrary-shadow domination**, without resolving existence of a dominating shadow or transitive attainment of the worst case. The complete example and proofs are in [shadows_and_entropy.md](docs/shadows_and_entropy.md).
 
-Finite ratios, including the larger compressed simulations in [empirical_counts.json](results/empirical_counts.json), do not disprove an unspecified big-$O$ constant.
+The [larger compressed simulations](results/empirical_counts.json) use a different adversary. The divergence proof uses the path construction above.
 
 ## Reproduce the results
 
@@ -117,10 +144,11 @@ The verification scripts require Python 3.10 or later and use only the standard 
 make verify
 ```
 
-This runs five checks and writes the reports in `results/`:
+This runs six checks and writes the reports in `results/`:
 
 | Check | Scope |
 |---|---|
+| Uniform counterexample | All 59,115 targets on 276 inputs, including independent full replay on 272 inputs |
 | Fixed transitive certificates | Five inputs, up to $n=4096$; complete query/response agreement between independent engines |
 | Complementary depth bound | 33,416 inputs and 96,633 nonfinal full queries |
 | Epoch bound | All 1,024 tournaments on five vertices, across nine $(k,m)$ choices: 9,216 runs and 21,184 local transitions |
@@ -129,7 +157,7 @@ This runs five checks and writes the reports in `results/`:
 
 The finite checks support the implementations and certificates. The manuscript contains the arguments for the general upper bounds. [verification.md](docs/verification.md) gives individual commands, output paths, and the different verification levels used for larger simulations.
 
-To rebuild the manuscript with [Tectonic](https://tectonic-typesetting.github.io/):
+To rebuild both manuscripts with [Tectonic](https://tectonic-typesetting.github.io/):
 
 ```bash
 make paper
@@ -139,9 +167,10 @@ make paper
 
 | Path | Contents |
 |---|---|
-| [`paper/`](paper/) | Main proofs, compiled PDF, and LaTeX source |
+| [`paper/`](paper/) | Counterexample and upper bounds, with both PDFs and LaTeX sources |
 | [`docs/`](docs/) | Oracle conventions, pairwise bounds, shadow counterexample, entropy arguments, and reproduction guide |
 | [`code/`](code/) | Independent reachability/forest simulators and certificate verifiers |
+| [`data/density/`](data/density/) | Static permutations generated by the path construction |
 | [`data/certificates/`](data/certificates/) | Fixed transitive permutations for direct replay |
 | [`results/`](results/) | Verification reports and explicitly qualified computational counts |
 

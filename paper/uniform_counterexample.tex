@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\BR}{\mathrm{BlitzRank}^{\dagger}}
+\newcommand{\poslog}{\ln_{\!+}}
+\newcommand{\B}{\mathcal B}
+\title{A Transitive Counterexample to the Uniform\\Query Bound for BlitzRank}
+\author{Christopher D. Long}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove the jointly uniform interpretation of Conjecture 63 of Agrawal, Nguyen and Kiela. For $n=m=k^2$, a fixed total order forces the specified scheduler to use $\Omega(k\sqrt{\ln k})$ oracle calls, while the proposed scale is $3(k+1)$. The same permutation works for every target size in our lower bound, yielding a separation even for $m=o(n)$. The proof orders each queried forest by a ratio of subtree sizes. A height estimate bounds how quickly a vertex can move from a short response path to a long one. Summing this estimate controls the growth of the known order along the entire execution.
+\end{abstract}
+
+\section{Statement and consequences}
+
+A query of capacity $k$ reveals the restriction of a hidden tournament to the selected vertices. On the transitive inputs used here this is a complete ranking. The scheduler $\BR$ in Conjecture 63 of \cite{blitzrank} takes the unresolved vertices in order of increasing number of known predecessors, then increasing number of known successors, then fixed ID. It uses as many as possible up to $k$. A vertex is resolved when it is comparable by reachability with every vertex. The algorithm stops when the first $m$ vertices by known predecessor count are resolved.
+
+For a transitive order $\pi$ write $Q_\pi(n,k,m)$ for the number of calls. The proposed scale is
+\[
+ \B(n,k,m)=\frac{n-1}{k-1}+\frac{m-1}{k-1}\log_k m.
+\]
+The uniform question asks whether a single absolute constant bounds $Q_\pi/\B$ for all admissible triples and inputs. Put $\poslog x=\max\{0,\ln x\}$.
+
+\begin{theorem}\label{thm:main}
+For integers $k,r\ge2$ and $n=rk$, there is a single permutation $\pi$ such that for every $1\le m\le n$,
+\begin{equation}\label{eq:main}
+ Q_\pi(n,k,m)\ \ge\
+ \frac{1}{2k}\sum_{i=1}^m
+ \sqrt{\poslog\!\left(\frac{n-i+1}{k}\right)}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:negative}
+The jointly uniform bound fails even on transitive tournaments. In particular, for $n=m=k^2$,
+\[
+ Q_\pi(k^2,k,k^2)\ge \frac{k}{4}\sqrt{\ln(k/2)},
+ \qquad \B(k^2,k,k^2)=3(k+1).
+\]
+\end{corollary}
+\begin{proof}
+At least half of the summands in \eqref{eq:main} are at least $\sqrt{\ln(k/2)}$. The ratio of the stated lower bound to $3(k+1)$ tends to infinity.
+\end{proof}
+
+More generally the full sorting lower bound is $\Omega(r\sqrt{\ln r})$ as $r\to\infty$. For $n=k^2$ and $m=\lfloor n/(\ln k)^{1/4}\rfloor$, eventually $m\le n/2$. Equation~\eqref{eq:main} then gives $\Omega(k(\ln k)^{1/4})$ calls, whereas $\B\le3(k+1)$. Thus even a vanishing requested fraction can exhibit the failure. These results are compatible with estimates whose implied constant depends on fixed $k$ or on fixed $m$.
+
+\section{Forest dynamics and the adversary}
+
+Orient all comparisons from better to worse. The revealed reachability relation is the ancestor order of an out-forest. Initially all vertices are isolated. A unique root is comparable with the whole forest, so we remove it and repeat until there are either no vertices or at least two roots. When there are two or more roots, every vertex misses another tree. These removals therefore give exactly the resolved prefix. In the full graph the removed vertices add the same offset to the predecessor counts of the remaining vertices. In particular the stopping rule is equivalent to removing at least $m$ vertices.
+
+In the residual forest the query $A$ consists of the first $\min(k,|V_{\rm res}|)$ vertices by depth, subtree size and ID in that order. If $D$ is the largest selected depth, then
+\begin{equation}\label{eq:depth}
+ \text{every vertex of depth strictly less than $D$ belongs to $A$.}
+\end{equation}
+In particular, $A$ contains every ancestor of each of its vertices. Any linear extension of $A$ can be used as a response. Replace the selected vertices by that chain and leave each outside child attached to its original parent. Untouched trees remain unchanged. This is exactly the new reachability relation, since no outside vertex had a path into $A$. It also proves the forest assertion inductively. We measure subtree sizes after the rewrite and before any new prefix removal.
+
+The first $r$ calls select disjoint sets of $k$ isolated vertices. Indeed, isolated vertices precede every nonsingleton root by the secondary key. Answer in increasing ID order. This leaves $r$ chains of size $k$ and exactly $r$ leaves. In particular, each vertex now has subtree size at most $k$.
+
+\paragraph{Response rule for all later calls.}
+Use the forest just before the query. For $v\in A$ define
+\[
+ W(v)=|\text{subtree of }v|,\qquad
+ a(v)=|A\cap\text{subtree of }v|,\qquad
+ \lambda(v)=W(v)/a(v),
+\]
+counting $v$ in both sizes. A vertex is ready if it has not yet been listed and every selected ancestor has already been listed. Use least ID to break ties throughout. Form the response by concatenating paths as follows.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Start a path at a ready vertex of largest $\lambda$.
+\item List the current vertex. If it is an actual leaf of the old forest or has any child outside $A$, end this path.
+\item Otherwise continue at a child of largest $\lambda$ and repeat step 2. After ending a path, start another if any selected vertex remains unlisted.
+\end{enumerate}
+The values of $\lambda$ stay fixed during construction of the response. Every listed vertex is ready, so this is a linear extension. The algorithm itself still determines $A$.
+
+\paragraph{One fixed input.}
+Run the construction to full resolution. Each query compares at least two previously incomparable roots, so this takes finitely many calls. Each rewrite preserves every previous comparison. The resulting full order $\pi$ therefore restricts to exactly the given answer on every queried set. Determinism gives the identical transcript against $\pi$ by induction. Changing $m$ changes only the stopping time. We may consequently study the prefix ending at any requested $m$ on this same permutation.
+
+\section{How much a single appearance can reveal}
+
+For an occurrence of $v$ on a response path of length $d$, let $j$ be the number of vertices on that path from $v$ through its endpoint, including both. Thus the values of $j$ on this path are $d,d-1,\ldots,1$. Write $W'(v)$ for its subtree size immediately after the rewrite.
+
+\begin{lemma}\label{lem:gain}
+For every appearance after the initial $r$ calls,
+\begin{equation}\label{eq:gain}
+ 1\le\frac{W'(v)}{W(v)}\le\frac{k}{j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the start $s$ of a response path, let $R$ be the ready set. Its old subtrees are disjoint. The new subtree of $s$ is contained in their union, since descendants hanging directly from already listed vertices are outside the remaining chain. Thus
+\[
+ W'(s)\le\sum_{u\in R}W(u)
+ \le \lambda(s)\sum_{u\in R}a(u)\le k\lambda(s).
+\]
+At any internal path vertex $u$, all children $c$ are selected. The ratio
+\[
+ \lambda(u)=\frac{1+\sum_c W(c)}{1+\sum_c a(c)}
+\]
+is a weighted average of $1$ and the child ratios, all at least $1$. Hence the chosen child's ratio is at least $\lambda(u)$. For a vertex $v$ on this path we have $W'(v)\le W'(s)$ and $W(v)=a(v)\lambda(v)\ge j\lambda(s)$. This proves the upper bound. Old descendants stay descendants, giving the lower bound.
+\end{proof}
+
+Subtree sizes of unqueried vertices stay fixed. Removing earlier vertices also leaves the subtree of an active vertex unchanged. A vertex of final rank $i$ has subtree size $n-i+1$ just before its own removal, even if it is removed in the middle of a longer prefix. Its cumulative logarithmic growth after the first $r$ calls is therefore at least $\poslog((n-i+1)/k)$. The remaining task is to bound the total cost of large values of $\ln(k/j)$.
+
+\section{Branches and changes of path length}
+
+Fix the run through the stopping time of interest. Write $q$ for the number of calls after the first $r$ and $Q=r+q$. All appearances and paths below refer to these $q$ calls. Write $\ell_t$ for the number of selected vertices that are actual leaves in the old residual forest at call $t$.
+
+\begin{lemma}\label{lem:leaves}
+We have $\sum_t\ell_t\le r+q=Q$.
+\end{lemma}
+\begin{proof}
+Every queried leaf except possibly the last vertex of the response gains a successor. A previous nonleaf retains a descendant, and removing the resolved prefix creates no new leaf among surviving vertices. The leaf count thus decreases by at least $\ell_t-1$. It starts at $r$.
+\end{proof}
+
+Call a response path \emph{exceptional} if its endpoint was an actual leaf or was the last vertex in the whole response. For any other path, called \emph{regular}, the endpoint $e$ has both an outside child and a new chain successor. Every internal path vertex has exactly one child after the rewrite, its path successor.
+
+Fix an appearance of a vertex $v$ on a regular path with parameter $j$. Until $v$ is queried again or removed, none of its descendants can be queried, by ancestor closure. Consequently the route from $v$ to $e$ stays unary, of length $j-1$ edges, and $e$ stays branching. This holds also when $v=e$.
+
+\begin{lemma}\label{lem:terminal}
+At most $q$ distinct regular paths contain a vertex that is removed by the stopping time and whose last appearance was on that path.
+\end{lemma}
+\begin{proof}
+When such a vertex is removed, the removed prefix continues through its intact unary route to $e$ and stops at that branch. This includes removal immediately after the path was created. Each removal event has at most one final branching vertex. That vertex determines its path uniquely, since its most recent query was the one that created the intact route. There is at most one removal event per call. This also covers vertices resolved without being queried in the call that resolves them.
+\end{proof}
+
+\paragraph{Heights in a selected forest.}
+Fix a later call $t$ and its selected forest, before rewriting. Attach a dummy chain of $k$ new vertices below each selected vertex that is an actual leaf of the old residual forest. These dummy vertices are used only in the following count. Let $h(u)$ be the height in vertices of the subtree rooted at $u$ in this augmented forest. Write $H_t(e)$ for the second largest child height at $e$, or zero if $e$ has fewer than two children or is absent. We have
+\begin{equation}\label{eq:heights}
+ \sum_e H_t(e)\le |A|+k\ell_t.
+\end{equation}
+Indeed, at each vertex $u$ the second largest child height is at most the sum of child heights minus their maximum. The maximum is $h(u)-1$, with the empty maximum taken as zero. Summing gives the number of augmented vertices minus the sum of root heights. This proves \eqref{eq:heights}.
+
+\begin{lemma}[Consecutive appearances]\label{lem:persistence}
+Suppose $v$ occurs on a regular path with endpoint $e$ and parameter $j$. If its next appearance is at call $t$ with parameter $j'$, then
+\begin{equation}\label{eq:transition}
+ j'\le j+1+H_t(e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to consider $j'\ge j+2$. Let $D$ be the maximum depth in this new query, and measure depths in the residual forest before call $t$. The new response path follows old child edges for $j'-1$ steps from $v$. The old, still intact route to $e$ gives
+\[
+ D-\operatorname{depth}(e)\ge
+ \operatorname{depth}(v)+j'-1-(\operatorname{depth}(v)+j-1)
+ = j'-j\ge2.
+\]
+The vertex $e$ has at least two children, all selected by \eqref{eq:depth}. From each such child one can follow selected vertices down to depth $D-1$, unless an actual leaf is reached sooner. In that case the dummy chain supplies the missing height, since $D<k$ by ancestor closure. Thus each of these child heights is at least $D-\operatorname{depth}(e)-1\ge j'-j-1$. Taking the second largest proves the claim.
+\end{proof}
+
+\section{Summing over all appearances}
+
+For a vertex $v$ removed by the stopping time, let $p_v$ be its number of appearances after the first $r$ calls. If its successive parameters are $j_1,\ldots,j_{p_v}$, put
+\[
+ M_v=\max_{1\le a\le p_v}\ln(k/j_a),
+\]
+with value zero for an empty sequence. Let $U$ be the set of all vertices removed by the stopping time, including any extra vertices in the final resolved prefix.
+
+\begin{lemma}\label{lem:budget}
+The cumulative bound $\sum_{v\in U}M_v\le 4kQ$ holds.
+\end{lemma}
+\begin{proof}
+Append $j_{p_v+1}=k$ to each nonempty sequence. Telescoping from an index attaining the maximum gives
+\begin{equation}\label{eq:variation}
+ M_v\le\sum_{a=1}^{p_v}\poslog(j_{a+1}/j_a).
+\end{equation}
+We charge these terms to their earlier appearances. Write $d$ for the length of the earlier path, $j$ for the earlier parameter and $j'$ for the following parameter, including the appended value.
+
+If the earlier path is regular and there is a real next appearance, Lemma~\ref{lem:persistence} and $j\le d$ imply
+\begin{equation}\label{eq:charge}
+ \poslog(j'/j)
+ \le \ln(d/j)+\ln\left(1+\frac{1+H_t(e)}d\right)
+ \le \ln(d/j)+\frac1d+\frac{H_t(e)}d.
+\end{equation}
+For an exceptional path or a last appearance, use instead
+\begin{equation}\label{eq:excharge}
+ \poslog(j'/j)\le \ln(d/j)+\ln(k/d).
+\end{equation}
+We bound the three contributions separately.
+
+\begin{enumerate}[leftmargin=*,itemsep=5pt]
+\item On any one path, all the $\ln(d/j)$ terms and the possible $1/d$ terms sum to at most
+\[
+ \sum_{j=1}^d\ln(d/j)+1\le d.
+\]
+Indeed $\ln(d!)\ge\int_1^d\ln x\,dx=d\ln d-d+1$. The path lengths sum to at most $kq$ over the run.
+\item For a fixed pair $(t,e)$ in \eqref{eq:charge}, all earlier appearances charged to it lie on the same earlier path. In fact, $e$ could not have been queried between that earlier appearance and $t$, since $v$ remained active and unqueried and was either $e$ itself or an ancestor of $e$. Thus the most recent query of $e$ strictly before $t$ identifies the earlier path. There are at most $d$ charged vertices from it, so the total for the pair is at most $H_t(e)$. By \eqref{eq:heights} and Lemma~\ref{lem:leaves}, the total height contribution is at most $kq+kQ$.
+\item There are at most $Q$ exceptional paths. Each call has just one last path, and each other exceptional path ends at an actual leaf that permanently loses leaf status. Only $r$ leaves existed at the outset of these calls. By Lemma~\ref{lem:terminal}, at most $q$ additional regular paths contribute last appearances. On each of these at most $Q+q$ paths the extra term in \eqref{eq:excharge} sums to at most $d\ln(k/d)\le k/\mathrm e\le k/2$.
+\end{enumerate}
+Combining gives $\sum_{v\in U}M_v\le kq+(kq+kQ)+(Q+q)k/2\le4kQ$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the vertex $v_i$ of final rank $i\le m$, the cumulative growth estimate following Lemma~\ref{lem:gain} gives
+\[
+ \poslog\!\left(\frac{n-i+1}{k}\right)\le
+ \sum_{a=1}^{p_{v_i}}\ln(k/j_a)\le p_{v_i} M_{v_i}.
+\]
+Every one of these vertices is in $U$. Taking square roots, then applying Cauchy--Schwarz and Lemma~\ref{lem:budget}, gives
+\[
+ \sum_{i=1}^m\sqrt{\poslog\!\left(\frac{n-i+1}{k}\right)}
+ \le\sqrt{\left(\sum_{v\in U}p_v\right)\left(\sum_{v\in U}M_v\right)}
+ \le\sqrt{kq\cdot4kQ}\le 2kQ.
+\]
+This proves \eqref{eq:main}.
+\end{proof}
+
+\section{Arbitrary input sizes}
+
+\begin{corollary}\label{cor:all}
+For each $2\le k\le n$ there is a fixed total order $\pi$ on $n$ vertices for which, simultaneously for all $1\le m\le n$,
+\[
+ Q_\pi(n,k,m)=\Omega\!\left(\frac nk+\frac mk\sqrt{\ln(n/k)}\right)
+\]
+with an absolute implied constant.
+\end{corollary}
+\begin{proof}
+Write $s=n/k$ and $r=\lfloor s\rfloor$. The initial $r$ disjoint queries already cost at least $s/2$. When $s<4$ or $m<4k$ this suffices, since in the latter case $(m/k)\sqrt{\ln s}\le4s$. Suppose henceforth $s\ge4$ and $m\ge4k$.
+
+If $s$ is not integral, the next query includes every remaining isolated vertex by the secondary key. Answer it by any linear extension, for instance the path rule. This leaves at most $r+1$ leaves, because every selected isolate except possibly the last gains a successor. Count this call as part of setup and omit its at most $k$ participants from the vertices used for the growth lower bound. Every other vertex still has subtree size at most $k$ at the end of setup or at removal during this call. If $s$ is integral, use the original setup with no omissions.
+
+The estimates after setup used only that the initial number of leaves is at most the number of setup calls. Thus the same proof with the remaining vertices gives
+\[
+ 2kQ_\pi(n,k,m)\ \ge\
+ \sum_{i=k+1}^{m}\sqrt{\poslog\!\left(\frac{n-i+1}{k}\right)}.
+\]
+Indeed, dropping the first $k$ terms is the worst possible omission because the summands are nonincreasing. A vertex outside the extra setup query that resolves during that call has a zero summand. Among the displayed terms, at least $\lceil m/2\rceil-k\ge m/4$ have $i\le\lceil m/2\rceil$ and contribute at least $\sqrt{\ln(s/2)}\ge\sqrt{(\ln s)/2}$. Combining this with the initial cost proves the claim.
+\end{proof}
+
+\section{Scope and verification}
+
+The secondary scheduling key is used during setup. For the subsequent calls, the depth priority \eqref{eq:depth} and ancestor closure suffice. The construction applies to the full induced-tournament oracle and to truthful ranking queries on total orders. It gives a lower bound for this scheduler. It leaves open the sharp worst-case order even along $n=m=k^2$.
+
+The accompanying program \texttt{code/verify\_density.py} constructs the responses, freezes them into permutations, and checks the local inequalities and their global sums. The finite replays are independent of the asymptotic argument.
+
+\begin{thebibliography}{9}
+\bibitem{blitzrank}
+S.~Agrawal, T.~H.~Nguyen, and D.~Kiela,
+\emph{BlitzRank: Principled Zero-shot Ranking Agents with Tournament Graphs},
+arXiv:2602.05448v4 (2026), Algorithm~1, Appendix~K.3, Conjecture~63 and Remarks~64--65.
+\url{https://arxiv.org/html/2602.05448v4}.
+\end{thebibliography}
+\end{document}
